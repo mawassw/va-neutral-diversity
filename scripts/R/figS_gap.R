@@ -13,11 +13,13 @@
 #                 assignment is a mixture. (Before 2026-10-20: s in [1e-3, 1e-2].)
 #   posterior     measured V_A: 95% HPD (thin), 50% interval (thick), mode
 #   required      smallest V_A that could produce the observed deficit at unlinked sites,
-#                 from the multiplicative upper bound on the reduction (Appendix C, eq:C_mult_pair,
-#                 decided 2026-10-19): V_A = ln(1/delta) / (4 kappa_mult), kappa_mult = 2
+#                 from the multiplicative bound (Appendix C, eq:C_mult_pair,
+#                 decided 2026-10-19): V_A = ln(1/delta) / (4 kappa_max), kappa_max = 2
 #                 with a pair bond and 1 without; delta = pi / (4 mu N_c); bar spans the
 #                 95% CI on mu. (Until 2026-10-19 this was the first-order inversion
 #                 (1/delta - 1)/(4 kappa), which lands far outside that formula's domain.)
+# Style: theme_genetics.R, as Figures 1-5; rows "Species (Location)" via pop_label()
+# (restyled 2026-11-30).
 # ==============================================================================
 
 suppressPackageStartupMessages({
@@ -26,6 +28,7 @@ suppressPackageStartupMessages({
 })
 source("scripts/R/load_data.R")
 source("scripts/R/linked.R")
+source("scripts/R/theme_genetics.R")
 
 x_min <- 1e-4                      # axis floor; HPD lines are clipped here
 
@@ -59,9 +62,7 @@ d <- pops %>%
     taxon = if_else(code %in% birds, "Birds", "Mammals"),
     species_lab = sub(" \\(.*\\)$", "", common_name),
     location_lab = sub("^tiritiri", "Tiritiri", location),
-    label = paste(species_lab, location_lab, sep = ", "),
-    # axis label: species name at full size, location smaller
-    label_math = sprintf('"%s"~~scriptstyle("%s")', species_lab, location_lab),
+    label = pop_label(species_lab, location_lab),
     # MSD: at the assigned DFE mean, and over the component means
     msd    = U_d_direct * s_bar,
     msd_lo = U_d_direct * s_lo,
@@ -92,8 +93,8 @@ d <- d %>%
 # Soay: Buffalo's Ovis aries census is domestic sheep, so no requirement is drawn
 d <- d %>% mutate(across(c(req, req_lo, req_hi), ~ if_else(code == "SSH", NA_real_, .x)))
 
-lab_msd <- expression("Maintainable at MSD balance: " * italic(U)[d] * bar(italic(s)) *
-                        ", assigned empirical DFE")
+lab_msd <- expression("Maintained by MSDB, " * italic(U)[d] * bar(italic(s)) *
+                        ", at the assigned empirical DFE")
 lab_post <- "Measured: mode, 50% and 95% HPD"
 # one symbol for the required variance (user, 2026-11-23): where each pi comes from is in
 # Methods sec:pi_methods, and none is from a focal study population
@@ -142,23 +143,14 @@ p <- ggplot(d, aes(y = label)) +
   scale_x_log10(limits = c(x_min, 10), expand = c(0, 0),
                 breaks = 10^seq(-4, 1),
                 labels = scales::label_math(10^.x, format = log10)) +
-  scale_y_discrete(labels = function(l) parse(text = d$label_math[match(l, d$label)])) +
   facet_grid(taxon ~ ., scales = "free_y", space = "free_y") +
   labs(x = expression("Additive genetic variance in relative fitness, " * italic(V)[A]),
        y = NULL) +
-  theme_classic(base_size = 9, base_family = "sans") +
+  theme_genetics(grid_x = TRUE) +
   theme(
-    strip.background = element_blank(),
-    strip.text.y = element_text(angle = 0, face = "bold", hjust = 0),
-    panel.grid.major.x = element_line(colour = "grey92", linewidth = 0.3),
+    strip.text.y = element_text(angle = 0, hjust = 0),
     panel.spacing = unit(2.5, "mm"),
-    legend.position = "bottom",
-    legend.location = "plot",
-    legend.key.spacing.y = unit(0.5, "mm"),
-    legend.key.spacing.x = unit(4, "mm"),
-    legend.text = element_text(size = 8, hjust = 0),
-    legend.key.width = unit(7, "mm"),
-    plot.margin = margin(2, 2, 2, 2, "mm")
+    legend.key.spacing.x = unit(4, "mm")
   )
 
 dir.create("supp", showWarnings = FALSE)

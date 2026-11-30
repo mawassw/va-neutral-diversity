@@ -8,16 +8,17 @@
 # As Figure 5 (bar V_A = c hat V_A), for the populations that have both a
 # deficit and a linkage map: collared flycatcher, macaque, song sparrow, bighorn
 # and both great tits (6 populations, 5 species). Three ratios against c, all
-# under the multiplicative upper bound on the reduction (as Figure 5):
+# under the multiplicative bound (as Figure 5):
 #   blue           bar V_A / (U_d s_bar), s_bar the mean of the population's assigned DFE (as Figure 5)
 #   orange dashed  predicted / observed diversity, unlinked:
-#                  deficit * exp(-4 kappa(0) bar V_A)
-#   teal           the same with linkage: deficit * Omega_bar(bar V_A) * exp(-4 kappa(0) bar V_A),
+#                  deficit * exp(-4 kappa_max bar V_A)
+#   teal           the same with linkage: deficit * Omega_bar(bar V_A) * exp(-4 kappa_max bar V_A),
 #                  Omega_bar with class-by-class retention Z_k = 1 - s_k over the SAME
 #                  assigned DFE (data/dfe_assignment.csv), so both sides share one s.
 #                  Open circle on each average curve: c = c_MSD, where the variance is what
 #                  that DFE maintains; there the linked ratio is the self-consistent prediction
-#                  of mutation--selection balance with background selection.
+#                  of MSDB with background selection.
+# Style: theme_genetics.R, as Figures 1-5 (restyled 2026-11-30; legend wording as Figure 5).
 # Before 2026-10-20: s = 1e-2 for MSD and the most generous taxon DFE for linkage.
 # Bold: species average of log10 ratio (great tits averaged first); faint: populations.
 # Rebuilt 2026-10-19 with linked.R (exponential composite, class-by-class Z_k);
@@ -30,6 +31,7 @@ suppressPackageStartupMessages({
 })
 source("scripts/R/load_data.R")
 source("scripts/R/linked.R")
+source("scripts/R/theme_genetics.R")
 
 dfe_pop <- dfe_assigned()
 c_grid <- 10^seq(-4, 3, length.out = 160)
@@ -79,10 +81,11 @@ pt <- avg %>% filter(side %in% c("div", "lk")) %>% group_by(side) %>%
 
 col_msd <- "#2C7FB8"; col_req <- "#D95F0E"; col_lk <- "#01665E"
 lab <- list(
-  msd = expression(bar(italic(V))[A] / italic(U)[d] * bar(italic(s)) * ": long-run " * italic(V)[A] *
-                     " ÷ what mutation–selection balance maintains"),
-  div = expression("predicted ÷ observed diversity, unlinked, multiplicative upper bound"),
-  lk  = expression("the same with linkage (" * bar(Omega) * "), same DFE as " * bar(italic(s))))
+  msd = expression(bar(italic(V))[A] / italic(U)[d] * bar(italic(s)) *
+                     ":  long-term " * italic(V)[A] * " ÷ the " * italic(V)[A] * " MSDB maintains"),
+  div = expression((italic(N)[e] / italic(N))[pred] / hat(delta) *
+                     ":  predicted ÷ observed diversity, unlinked, multiplicative bound"),
+  lk  = expression("the same with linkage, " * bar(Omega) * " at the DFE that sets " * bar(italic(s))))
 
 p <- ggplot(avg_draw, aes(c)) +
   geom_hline(yintercept = 1, linewidth = 0.4) +
@@ -104,13 +107,12 @@ p <- ggplot(avg_draw, aes(c)) +
   scale_y_log10(breaks = 10^seq(-3, 6), expand = c(0, 0),
                 labels = scales::label_math(10^.x, format = log10)) +
   coord_cartesian(xlim = c(1e-4, 1e3), ylim = c(y_lo, y_hi)) +
-  labs(x = expression("Long-run " * italic(V)[A] * " as a multiple of the pedigree estimate, " *
+  labs(x = expression("Long-term " * italic(V)[A] * " as a multiple of the pedigree estimate, " *
                         italic(c) == bar(italic(V))[A] / hat(italic(V))[A]),
        y = "Ratio") +
-  guides(colour = guide_legend(ncol = 1)) +
-  theme_classic(base_size = 9, base_family = "sans") +
-  theme(legend.position = "bottom", legend.text = element_text(size = 8),
-        legend.key.width = unit(7, "mm"), plot.margin = margin(2, 3, 2, 2, "mm"))
+  guides(colour = guide_legend(ncol = 1, override.aes = list(linewidth = 1.1, alpha = 1))) +
+  theme_genetics() +
+  theme(plot.margin = margin(2, 3, 2, 2, "mm"))
 
 dir.create("supp", showWarnings = FALSE)
 ggsave("supp/FigS_rescaling_linked.pdf", p, width = 130, height = 105, units = "mm", device = cairo_pdf)

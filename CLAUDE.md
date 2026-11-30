@@ -512,7 +512,9 @@ $V_A$ as input. Not competitors.
    different 1974 Lewontin paper).
 5. **SLiM test** (once installed): additive vs multiplicative maps at $V_A$ = 0.01–1.5, measuring
    $N_e$ directly, fitness truncation; monogamy + EPP under Models A and B.
-6. Supplementary figures `figS_gap.R`, `figS_rescaling_linked.R` not restyled to `theme_genetics.R`.
+6. ~~Supplementary figures not restyled~~ Closed 2026-11-30: `figS_gap.R` and `figS_rescaling_linked.R` use
+   `theme_genetics()`; S_gap rows via `pop_label()`; S_rescaling_linked legend in Figure 5's wording (long-term,
+   multiplicative bound, MSDB), caption "Teal" for the linked curve. Numbers unchanged.
 7. Author's own clause-colons in Theory not yet removed.
 8. **Provenance decisions for the author (2026-10-28, marked `% TODO(author)` in Methods/`tab:S_sources`):**
    hihi chromosome-level assembly (author has requested access, 2026-10-28; NCBI has scaffold only).
