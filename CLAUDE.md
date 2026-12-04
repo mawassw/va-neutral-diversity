@@ -128,7 +128,7 @@ unannotated sequence the median $\hat V_A/(U_d\bar s)$ falls 21 → 4 and only m
 mutations at heterozygous $s$ = 0.5, whole target) × inflation $k$ = 1–10 of $\hat V_A$; point convention.
 Alone: 15 fail at ζ = 15%, 14 with a 5% tail, 14 at 10×. Moderate (ζ 8%, 1%, 2×): **12 fail** (7 birds,
 5 mammals; 7 with $P \ge 0.95$), median ratio 1.9 (share maintained ~54% vs 4.7%). Stronger (ζ 15%, 2%,
-3×): **6 fail** (blue tits ×3, hihi Tiritiri, Wytham great tits, hyenas), median 0.63. All pass only at
+3×): **6 fail** (blue tits ×3, hihi Tiritiri, Wytham great tits, hyenas), median 0.63; only Pirio and Muro blue tits keep $P \ge 0.95$ (Fig. 4b). All pass only at
 ζ 15%, 5%, 10×; Corsican blue tits last. Birds ($\bar s$ 0.0013–0.0021) hinge on the tail (1% tail
 raises $\bar s$ 3–5×); mammals other than hyenas fail 9–22× at baseline (meerkats 2.0×), 2–5× at ζ 8%
 (meerkats pass), so they hinge on target and estimate. Median share maintained at ζ = 15% ≈ a quarter.
@@ -635,6 +635,12 @@ $V_A$ as input. Not competitors.
    `app:X_`/`eq:X_` label prefixes, R comments and every letter in this file (dated notes included) use
    the new letters; `scratch.tex` keeps the old ones. Prose cites an appendix only by `\ref`, never a typed
    letter, so a future reorder needs only the `\input` order and the prefixes.
+
+16. **Fig. 4 panel b (2026-12-04, user, after a colleague's suggestion).** The text column of
+   $P(s^* > \bar s)$ became a panel with three probabilities per population: baseline, moderate and
+   stronger joint scenarios, read from `maintenance_joint_sensitivity_bypop.csv` (one set of draws).
+   The posteriors are not redrawn per scenario: target and inflation slide $s^*$ rigidly on the log
+   axis, and the tail moves $\bar s$, not $s^*$. Figure now 170 × 142 mm at `\textwidth`.
 
 ## Venue and prose authority
 

@@ -21,13 +21,19 @@
 #               of the component species' means where the assignment is a mixture.
 #               (Before 2026-10-20: one band per taxon over every DFE used.)
 #   grey        s* > 1: V_A > U_d, which no selection coefficient can maintain
-#   right       posterior probability that s* exceeds the assigned mean
+#   b (right)   posterior probability that the estimate exceeds the variance MSDB
+#               maintains, P(s* > s_bar), at baseline and under the moderate and
+#               stronger joint scenarios of sens_maintenance_joint.R (read from
+#               data/processed/maintenance_joint_sensitivity_bypop.csv, so the three
+#               probabilities come from one set of draws; added 2026-12-04). Under a
+#               scenario s* = (V_A / k) / U_d(zeta) and s_bar includes the tail.
 # The strong-selection limit holds here: 2 N_e s* >> 1 wherever pi gives N_e.
 # ==============================================================================
 
 suppressPackageStartupMessages({
   library(dplyr)
   library(ggplot2)
+  library(patchwork)
 })
 source("scripts/R/load_data.R")
 source("scripts/R/linked.R")
@@ -82,11 +88,26 @@ d <- pops %>%
     P_lab = formatC(floor(P_band * 100) / 100, format = "f", digits = 2)
   )
 
+# Posterior probability of failing the maintenance test under the joint scenarios
+# (Methods sec:meth_joint; Results sec:res_msd)
+scen_def <- tibble::tribble(
+  ~target,   ~p_tail, ~k_inflation, ~scen,
+  "current", 0,       1,            "base",
+  "0.08",    0.01,    2,            "moderate",
+  "0.15",    0.02,    3,            "stronger")
+jp <- read.csv("data/processed/maintenance_joint_sensitivity_bypop.csv",
+               colClasses = c(target = "character")) %>%
+  inner_join(scen_def, by = c("target", "p_tail", "k_inflation")) %>%
+  select(code, scen, p_fail)
+stopifnot(nrow(jp) == 3 * nrow(d))
+
 row_order <- c(
   "SFW", "HT", "HK", "BTR", "BTP", "BTM", "GTU", "GTN", "CF", "SSP",
   "SV", "KS", "NH", "MK", "RD", "SSH", "BHS", "CSM", "AB")
 row_order <- row_order[row_order %in% d$code]
 d <- d %>% mutate(label = factor(label, levels = rev(label[match(row_order, code)])))
+jp <- jp %>% left_join(d %>% select(code, label, taxon), by = "code") %>%
+  mutate(scen = factor(scen, levels = scen_def$scen))
 
 col_msd <- "#2C7FB8"
 lab_band <- expression("Mean " * italic(s) * " of new nonsynonymous mutations, assigned empirical DFE")
@@ -124,16 +145,12 @@ p <- ggplot(d, aes(y = label)) +
   geom_point(aes(x = mode, colour = "post"), size = 1.6, shape = 21, fill = "white",
              stroke = 0.6, key_glyph = key_hpd) +
   scale_colour_manual(values = c(post = "black"), labels = list(lab_post), name = NULL) +
-  # posterior probability that s* exceeds the assigned DFE mean
-  geom_text(aes(x = x_max, label = P_lab), hjust = -0.35, size = 2.6) +
-  geom_text(data = data.frame(taxon = "Birds"), inherit.aes = FALSE, parse = TRUE,
-            aes(x = x_max, y = Inf, label = 'italic(P)(hat(italic(s))^"*" > bar(italic(s)))'),
-            hjust = -0.05, vjust = -0.4, size = 2.4) +
   scale_x_log10(limits = c(x_min, x_max), expand = c(0, 0), breaks = 10^seq(-4, 1),
                 labels = scales::label_math(10^.x, format = log10)) +
   facet_grid(taxon ~ ., scales = "free_y", space = "free_y", switch = "y") +
   coord_cartesian(clip = "off") +
-  labs(x = expression("Mean heterozygous selection coefficient, " * italic(s)), y = NULL) +
+  labs(x = expression("Mean heterozygous selection coefficient, " * italic(s)), y = NULL,
+       tag = "a") +
   guides(fill = guide_legend(order = 3, ncol = 1), shape = guide_legend(order = 2),
          colour = guide_legend(order = 1)) +
   theme_genetics(grid_x = TRUE) +
@@ -143,15 +160,41 @@ p <- ggplot(d, aes(y = label)) +
     panel.spacing = unit(2.5, "mm"),
     legend.direction = "vertical",
     legend.box = "vertical",
-    plot.margin = margin(5, 14, 2, 2, "mm")
+    plot.margin = margin(2, 1, 2, 2, "mm")
   )
 
+# b: posterior probability of failing, baseline and two joint scenarios
+lab_scen <- c(base = "Primary target, assigned DFE, estimate as measured",
+              moderate = "+ 8% of unannotated sequence, 1% tail at s = 0.5, estimate / 2",
+              stronger = "+ 15% of unannotated sequence, 2% tail at s = 0.5, estimate / 3")
+p_prob <- ggplot(jp, aes(p_fail, label)) +
+  geom_vline(xintercept = 0.95, linewidth = 0.3, colour = "grey70") +
+  geom_line(aes(group = label), linewidth = 0.3, colour = "grey75") +
+  geom_point(aes(fill = scen), shape = 21, size = 1.9, stroke = 0.35, colour = "black") +
+  scale_fill_manual(values = c(base = "black", moderate = "grey60", stronger = "white"),
+                    labels = lab_scen, name = NULL) +
+  scale_x_continuous(limits = c(0, 1), breaks = c(0, 0.5, 1), labels = c("0", "0.5", "1"),
+                     expand = expansion(add = 0.04)) +
+  facet_grid(taxon ~ ., scales = "free_y", space = "free_y") +
+  labs(x = expression(italic(P)(hat(italic(s))^"*" > bar(italic(s)))), y = NULL, tag = "b") +
+  guides(fill = guide_legend(order = 4, ncol = 1)) +
+  theme_genetics(grid_x = TRUE) +
+  theme(axis.text.y = element_blank(), axis.ticks.y = element_blank(),
+        strip.text.y = element_blank(), strip.background = element_blank(),
+        panel.spacing = unit(2.5, "mm"),
+        plot.margin = margin(2, 2, 2, 1, "mm"))
+
+p <- (p | p_prob) + plot_layout(widths = c(3.4, 1), guides = "collect") &
+  theme(legend.position = "bottom", legend.direction = "vertical", legend.box = "vertical",
+        legend.justification = "left", legend.spacing.y = unit(0.5, "mm"),
+        legend.margin = margin(0, 0, 0, 0))
+
 dir.create("main", showWarnings = FALSE)
-ggsave("main/Fig4_selection.pdf", p, width = 150, height = 125, units = "mm", device = cairo_pdf)
-ggsave("main/Fig4_selection.tiff", p, width = 150, height = 125, units = "mm", dpi = 600,
+ggsave("main/Fig4_selection.pdf", p, width = 170, height = 142, units = "mm", device = cairo_pdf)
+ggsave("main/Fig4_selection.tiff", p, width = 170, height = 142, units = "mm", dpi = 600,
        device = ragg::agg_tiff, compression = "lzw")
 if (nzchar(Sys.getenv("FIG_PREVIEW")))
-  ggsave(Sys.getenv("FIG_PREVIEW"), p, width = 150, height = 125, units = "mm", dpi = 200,
+  ggsave(Sys.getenv("FIG_PREVIEW"), p, width = 170, height = 142, units = "mm", dpi = 200,
          device = ragg::agg_png)
 
 print(as.data.frame(d %>% arrange(label) %>%
