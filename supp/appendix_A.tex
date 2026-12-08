@@ -33,18 +33,37 @@
 \subsection{Stationary variance}\label{app:A_stationary}
 Suppose deleterious mutations arise at rate $U_d$ per diploid genome per generation across $L_\text{target}$ independent sites in a population of constant effective size $N_e$. We define $U_d = 2\mu L_\text{target}$, with per-site mutation rate $\mu$ satisfying $4N_e\mu \ll 1$. Mutations are semidominant with heterozygous effect $s \ll 1$ on relative fitness (genotype fitnesses $1$, $1-s$, $1-2s$), so a site at mutant frequency $q$ contributes $2q(1-q)s^2$ to the additive variance in relative fitness $V_A$. Under a distribution of fitness effects (DFE) with density $\varphi(s)$ and arithmetic mean $\bar{s}$, class $k$ has heterozygous effect $s_k$ and receives fraction $\varphi_k$ of new mutations.
 
-For a semidominant deleterious allele, the stationary expected heterozygosity per site ($2q(1-q)$) under the diffusion approximation~\cite{kimura1969} is
+\claude{In exact form, the additive variance in relative fitness that a site contributes is $2q(1-q)\alpha^2$, where $\alpha$ is the average effect of the mutant allele on relative fitness. With genotype fitnesses $1$, $1-s$, $1-2s$ and mean fitness $\bar{w} = 1 - 2sq$, $\alpha = s/\bar{w}$, so that under linkage equilibrium}
 \begin{equation}
-    \mathbb{E}[2q(1-q)] = 8N_e\mu\left(\frac{1}{4N_e s} - \frac{1}{e^{4N_e s} - 1}\right).
+    V_A = \sum_j \frac{2q_j(1-q_j)\,s_j^2}{(1 - 2s_jq_j)^2}. \label{eq:A_VA_exact}
 \end{equation}
-Multiplying by $s^2$ and summing over $L_\text{target}$ sites gives Equation~\eqref{eq:VA_MSD} of the main text:
+\claude{The mutant frequency changes by $\Delta q = -sq(1-q)/(1 - 2sq)$ per generation under selection, and by a binomial sampling variance $q(1-q)/(2N_e)$ under drift. In the diffusion approximation, mutations arise at a site at rate $2N_e\mu$ per generation, and with $4N_e\mu \ll 1$ each segregates alone. The expected time that a new mutation spends at frequency $q$, multiplied by the rate at which mutations arise, then gives the stationary density of mutant frequency per site}~\cite{kimura1969}\claude{,}
 \begin{equation}
-    V_A = U_d\,s\left(1 - \frac{4N_e s}{e^{4N_e s} - 1}\right). \label{eq:A_VA_MSD}
+    f(q) = 4N_e\mu\,\frac{e^{4N_es(1-q)} - 1}{\left(e^{4N_es} - 1\right)q(1-q)}, \qquad 0 < q < 1, \label{eq:A_prf}
 \end{equation}
-The factor in parentheses lies between 0 and 1. For $N_e s \ll 1$, it expands to $2N_e s$, recovering the neutral mutation--drift variance $V_A \approx 2N_e U_d s^2$~\cite{lynch1986}. For $N_e s \gg 1$, it approaches $1$, because each allele is held near $q = \mu/s$ and $V_A \approx U_d s$ at mutation--selection balance~\cite{mukai1972,charlesworth2012}.
+\claude{exact within the diffusion approximation once $\Delta q$ is taken to first order in $s$ ($1 - 2sq \approx 1$, which requires $s \ll 1$). Integrating $2q(1-q)$ against Equation}~\eqref{eq:A_prf}\claude{,}
+\begin{equation}
+    \mathbb{E}[2q(1-q)] = 8N_e\mu\int_0^1 \frac{e^{4N_es(1-q)} - 1}{e^{4N_es} - 1}\,dq = 8N_e\mu\left(\frac{1}{4N_e s} - \frac{1}{e^{4N_e s} - 1}\right).
+\end{equation}
+\claude{Under the same approximation the denominator of Equation}~\eqref{eq:A_VA_exact}\claude{ is $1$ to first order in $s$. Multiplying by $s^2$, summing over the $L_\text{target}$ sites, and using $U_d = 2\mu L_\text{target}$ gives Equation}~\eqref{eq:VA_MSD}\claude{ of the main text,}
+\begin{equation}
+    V_A = U_d\,s\left[1 - \frac{4N_es}{e^{4N_es} - 1}\right]. \label{eq:A_VA_MSD}
+\end{equation}
+The factor in \claude{brackets} lies between 0 and 1. For $N_e s \ll 1$, it expands to $2N_e s$, recovering the neutral mutation--drift variance $V_A \approx 2N_e U_d s^2$~\cite{lynch1986}. For $N_e s \gg 1$, it approaches $1$, because each allele is held near $q = \mu/s$~\cite{mukai1972,charlesworth2012}. \claude{The bracketed factor differs from $1$ by $4N_es/(e^{4N_es} - 1)$, which decays as $4N_es\,e^{-4N_es}$ and is below $5\times10^{-4}$ once $N_es \ge 2.5$, so that dropping it gives Equation}~\eqref{eq:strong}\claude{ of the main text,}
+\begin{equation}
+    V_A \approx U_d\,s \qquad (N_es \gg 1). \label{eq:A_strong}
+\end{equation}
 
 \subsection{Inverting for \texorpdfstring{$s^*$}{s*}}\label{app:A_inversion}
-Because Equation~\eqref{eq:A_VA_MSD} is strictly increasing in $s$ from $0$ to $\infty$, any observed $V_A > 0$ determines a unique single-effect solution $s$. In the strong-selection limit, Equation~\eqref{eq:strong} inverts to $s^* = \bar{V}_A / U_d$ (Equation~\eqref{eq:sstar}), which is self-consistent whenever $2N_e s^* \gg 1$. A solution in the weak-selection regime ($2N_e s \ll 1$), where $V_A \approx 2N_e U_d s^2$, would require
+Because Equation~\eqref{eq:A_VA_MSD} is strictly increasing in $s$ from $0$ to $\infty$, any observed $V_A > 0$ determines a unique single-effect solution $s$. \claude{Setting $V_A = \bar{V}_A$, this solution satisfies exactly}
+\begin{equation}
+    s = \frac{\bar{V}_A}{U_d}\left[1 - \frac{4N_es}{e^{4N_es} - 1}\right]^{-1} \ge \frac{\bar{V}_A}{U_d}.
+\end{equation}
+\claude{In the strong-selection limit the bracketed factor is $1$ (Equation}~\eqref{eq:A_strong}\claude{), which gives Equation}~\eqref{eq:sstar}\claude{ of the main text,}
+\begin{equation}
+    s^* = \frac{\bar{V}_A}{U_d}, \label{eq:A_sstar}
+\end{equation}
+\claude{which} is self-consistent whenever $2N_e s^* \gg 1$\claude{, and otherwise understates the single effect that maintains $\bar{V}_A$}. A solution in the weak-selection regime ($2N_e s \ll 1$), where $V_A \approx 2N_e U_d s^2$, would require
 \begin{equation}
     N_e \ll \frac{U_d}{2V_A},
 \end{equation}
@@ -56,7 +75,20 @@ Summing Equation~\eqref{eq:A_VA_MSD} over selective classes gives the stationary
     V_A^{\text{DFE}} = U_d \sum_k \varphi_k\, s_k\left(1 - \frac{4N_e s_k}{e^{4N_e s_k} - 1}\right) \le U_d\,\bar{s}.
 \label{eq:VA_forward}
 \end{equation}
-Equality is attained in the strong-selection limit, where each class contributes $U_d\,\varphi_k s_k$ regardless of the shape of $\varphi(s)$, because a class of larger effect adds more variance per generation and is removed proportionally sooner (\autoref{sec:msdb}); consequently, $s^*$ estimates the arithmetic mean $\bar{s}$. The shape of the DFE matters only through nearly neutral classes ($4N_e s_k \lesssim 1$), which contribute less than $U_d\,\varphi_k s_k$ and therefore lower $V_A^{\text{DFE}}$ for a fixed mean $\bar{s}$. Using the upper bound $U_d\,\bar{s}$ with the DFE assigned to each population~\cite{lin2026} (Methods) is therefore biased toward passing the maintenance test, because it overstates the variance that mutation--selection--drift balance maintains. The class-specific retention factor $Z_k = 1 - s_k$ and variance share $\nu_k = \varphi_k s_k / \bar{s}$ are derived in Appendix~\ref{app:B_Z}.
+Equality is attained in the strong-selection limit, where each class contributes $U_d\,\varphi_k s_k$ regardless of the shape of $\varphi(s)$, because a class of larger effect adds more variance per generation and is removed proportionally sooner (\autoref{sec:msdb})\claude{. With $\sum_k\varphi_ks_k = \bar{s}$, this limit gives Equation}~\eqref{eq:intro_mukai}\claude{ of the main text,}
+\begin{equation}
+    V_A \approx U_d \bar{s}, \label{eq:A_mukai}
+\end{equation}
+\claude{and} consequently, $s^*$ estimates the arithmetic mean $\bar{s}$. The shape of the DFE matters only through nearly neutral classes ($4N_e s_k \lesssim 1$), which contribute less than $U_d\,\varphi_k s_k$ and therefore lower $V_A^{\text{DFE}}$ for a fixed mean $\bar{s}$. Using the upper bound $U_d\,\bar{s}$ with the DFE assigned to each population~\cite{lin2026} (Methods) is therefore biased toward passing the maintenance test, because it overstates the variance that mutation--selection--drift balance maintains. The class-specific retention factor $Z_k = 1 - s_k$ and variance share $\nu_k = \varphi_k s_k / \bar{s}$ are derived in Appendix~\ref{app:B_Z}.
+
+\claude{The maintenance test follows. A long-term variance $\bar{V}_A = c\,\hat{V}_A$ (Equation}~\eqref{eq:c}\claude{) is maintained at MSDB only if it equals the stationary variance of Equation}~\eqref{eq:VA_forward}\claude{ at some $N_e$, so that in general}
+\begin{equation}
+    c = \frac{V_A^{\text{DFE}}}{\hat{V}_A} \le \frac{U_d\,\bar{s}}{\hat{V}_A}.
+\end{equation}
+\claude{The right-hand side is attained in the strong-selection limit and is the largest value that $c$ can take at any $N_e$, which gives Equation}~\eqref{eq:cMSD}\claude{ of the main text,}
+\begin{equation}
+    c \le c_\text{MSD} \equiv \frac{U_d\,\bar{s}}{\hat{V}_A}. \label{eq:A_cMSD}
+\end{equation}
 
 \subsection{Unlinked reduction under fast purging}\label{app:A_purge}
 Alleles of large deleterious effect are purged within a few generations, so their associations with unlinked neutral sites decay faster than under Mendelian segregation alone. At retention factor $Z_k = 1 - s_k$, the unlinked transmission factor (Equation~\eqref{eq:Q}) becomes $Q_k = 2/(1 + s_k)$ in place of $2$~\cite{santiago1998,charlesworth2012}. Weighting by each class's variance share $\nu_k = \varphi_k s_k / \bar{s}$ of $V_A = U_d\bar{s}$ gives

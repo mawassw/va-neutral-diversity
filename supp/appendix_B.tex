@@ -42,11 +42,23 @@ Two neutral copies sampled in a distant future generation coalesce in the ancest
 \begin{equation}
     \Delta F = \sum_{j=1}^{2N} p_j^2 = \frac{1}{2N}\,\frac{\mathbb{E}[R^2]}{\mathbb{E}[R]^2}. \label{eq:B_dF}
 \end{equation}
-Without heritable variance, every copy has the same contribution, $R = \mathbb{E}[R]$, and $\Delta F = 1/(2N)$, the Poisson baseline. Heritable variance replaces $\mathbb{E}[R]^2$ by $\mathbb{E}[R^2]$, so the more unequal the shares $p_j$, the more often two lineages trace to the same copy. Because $\Delta F$ is the probability that two lineages coalesce in one generation, setting $\Delta F = 1/(2N_e)$ defines the inbreeding effective size, which here is also the coalescent effective size $N_{eC}$ that $\pi$ measures. The inbreeding, variance, and coalescent effective sizes coincide whenever the size and pattern of reproduction of a population remain constant, not only under Wright--Fisher sampling~\cite{caballero1994}, and differ when its size changes~\cite{crow1988}. The inbreeding effective size is not the variance effective size of a single generation. That size reflects only one generation's family-size variance and so omits the persistence of the carriers' advantage along the lineage that produces the factor $Q^2$. With $N$ and $V_A$ constant, the long-term $N_{eV}$ converges to the same value, and
+Without heritable variance, every copy has the same contribution, $R = \mathbb{E}[R]$, and $\Delta F = 1/(2N)$, the Poisson baseline. Heritable variance replaces $\mathbb{E}[R]^2$ by $\mathbb{E}[R^2]$, so the more unequal the shares $p_j$, the more often two lineages trace to the same copy. Because $\Delta F$ is the probability that two lineages coalesce in one generation, setting $\Delta F = 1/(2N_e)$ defines the inbreeding effective size, which here is also the coalescent effective size $N_{eC}$ that $\pi$ measures. The inbreeding, variance, and coalescent effective sizes coincide whenever the size and pattern of reproduction of a population remain constant, not only under Wright--Fisher sampling~\cite{caballero1994}, and differ when its size changes~\cite{crow1988}. The inbreeding effective size is not the variance effective size of a single generation. That size reflects only one generation's family-size variance and so omits the persistence of the carriers' advantage along the lineage that produces the factor $Q^2$. With $N$ and $V_A$ constant, the long-term $N_{eV}$ converges to the same value, and\claude{, writing out the average over ancestral copies,}
 \begin{equation}
-    \frac{N_e}{N} = \frac{\mathbb{E}[R]^2}{\mathbb{E}[R^2]}, \label{eq:B_ratio}
+    \frac{N_e}{N} = \frac{\mathbb{E}[R]^2}{\mathbb{E}[R^2]}, \qquad \mathbb{E}[R] = \frac{1}{2N}\sum_{j=1}^{2N} R(z_j), \label{eq:B_ratio}
 \end{equation}
-giving Equation~\eqref{eq:ratio} of the main text. Because $\log R$ is Gaussian, $\mathbb{E}[R]^2/\mathbb{E}[R^2] = \exp[-\mathrm{Var}(\log R)]$. Under random mating, $\mathrm{Var}(\log R) = Q^2V_A = 4V_A$, yielding Equation~\eqref{eq:ne_mult}:
+giving Equation~\eqref{eq:ratio} of the main text.
+
+\claude{Neutral diversity measures this size through the time to the most recent common ancestor of two sampled copies, which in the Kingman limit is exponential with mean $2N_{eC}$ generations. Under the Jukes--Cantor model of site mutation at rate $\mu$, two copies whose common ancestor lived $T_2$ generations ago differ at a site with probability $\tfrac34(1 - e^{-8\mu T_2/3})$. Averaging over the exponential distribution of $T_2$ gives exactly}
+\begin{equation}
+    \pi = \frac{4N_{eC}\mu}{1 + \tfrac{16}{3}N_{eC}\mu}.
+\end{equation}
+\claude{For $4N_{eC}\mu \ll 1$, as at vertebrate neutral sites, the denominator is $1$ to within a fraction $\tfrac43\pi$, so that $\pi = 4N_{eC}\mu$. Dividing by the neutral expectation for a population of $N$ breeding adults, $4N\mu$, gives the diversity ratio of Equation}~\eqref{eq:delta}\claude{ of the main text,}
+\begin{equation}
+    \delta \equiv \frac{\pi}{4N\mu} \approx \frac{N_{eC}}{N}, \label{eq:B_delta}
+\end{equation}
+\claude{which Equation}~\eqref{eq:B_ratio}\claude{ predicts when heritable variance in fitness is the only departure from the Poisson baseline.}
+
+\claude{Under the multiplicative model, Equation}~\eqref{eq:B_R}\claude{ gives $\mathbb{E}[R] = 1$ and $\mathbb{E}[R^2] = e^{Q^2V_A}$ exactly, because} $\log R$ is Gaussian\claude{ and so} $\mathbb{E}[R]^2/\mathbb{E}[R^2] = \exp[-\mathrm{Var}(\log R)]$. Under random mating, $\mathrm{Var}(\log R) = Q^2V_A = 4V_A$, yielding Equation~\eqref{eq:ne_mult}:
 \begin{equation}
     \frac{N_e}{N} = e^{-4V_A}. \label{eq:B_mult}
 \end{equation}
@@ -60,11 +72,29 @@ Equations~\eqref{eq:B_mult} and \eqref{eq:B_mono} match the $e^{-4V_A}$ and $e^{
 An ancestor's expected contribution is settled within about ten generations, and mostly within the first two, because the initial terms of the $Q$ series dominate~\cite{barton2011}. The advantage therefore has to keep its sign for only a few generations to increase drift, as it does under MSDB, during sweeps of positively selected alleles, and under fluctuating selection that is positively autocorrelated between generations. Selection that reverses direction every generation instead makes the terms alternate in sign and gives $Q = \sum_{t=0}^{\infty}(-\tfrac{1}{2})^t = 2/3$. Over the genealogy, $V_A$ and $N$ may both change. If $N(t)$ fluctuates, $N$ in Equation~\eqref{eq:harmonic} is replaced by its harmonic mean provided $V_A(t)$ and $1/N(t)$ are uncorrelated; if they covary, $\bar{V}_A$ becomes the mean of $V_A(t)$ weighted by $1/N(t)$, because generations of small size contribute most to both the harmonic mean and the drift that heritable variance in fitness causes.
 
 \subsection{The small-variance approximation}\label{app:B_first}
-When $V_A \ll 1$, linearizing $R(z) \approx 1 + Q(z - \bar{z})$ gives $\mathbb{E}[R^2] = 1 + \mathrm{Var}(R) \approx 1 + Q^2V_A$, reducing Equation~\eqref{eq:B_ratio} to
+\claude{For any mapping from breeding value to fitness, Equation}~\eqref{eq:B_ratio}\claude{ can be written exactly as}
 \begin{equation}
-    \frac{N_e}{N} = \frac{1}{1 + Q^2V_A}. \label{eq:B_first}
+    \frac{N_e}{N} = \frac{1}{1 + \mathrm{Var}(R)/\mathbb{E}[R]^2},
+\end{equation}
+\claude{so the reduction is set by the squared coefficient of variation of long-term contributions. Under the multiplicative model, Equation}~\eqref{eq:B_R}\claude{ is a product over the generations of the lineage, $R(z) = e^{-Q^2V_A/2}\prod_{t=0}^{\infty}\exp[(z - \bar{z})/2^t]$, in which the factor for generation $t$ is the expected relative fitness of a carrier whose expected deviation has halved $t$ times. When $V_A \ll 1$, the normalizing factor is $1 + O(V_A)$ and each $\exp[(z - \bar{z})/2^t]$ is $1 + (z - \bar{z})/2^t$ to first order. Dropping, in addition, the products of advantages from different generations gives Equation}~\eqref{eq:R_linear}\claude{ of the main text,}
+\begin{equation}
+    R(z) \approx \prod_{t=0}^{\infty}\left[1 + \frac{z - \bar{z}}{2^t}\right] \approx 1 + Q(z - \bar{z}), \qquad Q = \sum_{t=0}^{\infty} \left(\frac{1}{2}\right)^t = 2, \label{eq:B_R_linear}
+\end{equation}
+\claude{which every smooth mapping shares to first order in $z - \bar{z}$, because only the first derivative of fitness at the mean enters. Equation}~\eqref{eq:B_R_linear}\claude{ gives $\mathbb{E}[R] = 1$ and $\mathrm{Var}(R) = Q^2V_A$, with an error of order $V_A^2$, which reduces Equation}~\eqref{eq:B_ratio}\claude{ to}
+\begin{equation}
+    \frac{N_e}{N} = \frac{1}{1 + Q^2 V_A}. \label{eq:B_first}
 \end{equation}
 Robertson~\cite{robertson1961} and Santiago and Caballero~\cite{santiago1995} (reviewed in Wang et al.~\cite{wang2016}) derived Equation~\eqref{eq:B_first} for any smooth mapping from breeding value to fitness, because all such mappings reduce to the same linear form as $V_A \to 0$. In their general formulation, the cumulative transmission factor is $Q = 2/[2 - Z(1 + r_{mf})]$ (Equation~\eqref{eq:Q}), where $Z$ is the retention factor (Appendix~\ref{app:B_Z}) and $r_{mf}$ is the correlation between mates' breeding values. At $Z = 1$ and $r_{mf} = 0$, $Q = 2$ and $N_e/N = 1/(1 + 4V_A)$; under strict monogamy, expanding Equation~\eqref{eq:B_mono} gives $1/(1 + 8V_A)$.
+
+\claude{When $V_A$ changes over the genealogy, Equation}~\eqref{eq:B_dF}\claude{ applies generation by generation, with $N_e(t)$ set by the variance of that generation. Two lineages avoid coalescence for $T$ generations with probability $\prod_{t=1}^{T}[1 - 1/(2N_e(t))]$, and a constant size $\tilde{N}_e$ gives the same probability if, exactly,}
+\begin{equation}
+    \ln\!\left(1 - \frac{1}{2\tilde{N}_e}\right) = \frac{1}{T}\sum_{t=1}^{T}\ln\!\left(1 - \frac{1}{2N_e(t)}\right).
+\end{equation}
+\claude{To first order in $1/N_e(t)$, which every generation of a population of more than a few individuals satisfies, $1/\tilde{N}_e$ is the average of $1/N_e(t)$, the harmonic mean}~\cite{wright1938}\claude{. With $N$ and $Q$ constant and Equation}~\eqref{eq:B_first}\claude{ applied in each generation, $N/N_e(t) = 1 + Q^2V_A(t)$ is linear in $V_A(t)$, and averaging gives Equation}~\eqref{eq:harmonic}\claude{ of the main text,}
+\begin{equation}
+    \frac{\tilde{N}_e}{N} = \left[\frac{1}{T}\sum_{t=1}^{T} \frac{N}{N_e(t)}\right]^{-1} = \frac{1}{1 + Q^2\bar{V}_A}, \qquad \bar{V}_A = \frac{1}{T}\sum_{t=1}^{T} V_A(t). \label{eq:B_harmonic}
+\end{equation}
+\claude{Under the multiplicative model, $N/N_e(t) = e^{4V_A(t)}$ is convex in $V_A(t)$, so the same average exceeds $e^{4\bar{V}_A}$ by Jensen's inequality.}
 
 Incorporating the general mating-system factor $\kappa(\alpha)$ (Equation~\eqref{unlinked_mating}), setting $N_e/N = \delta$, and inverting the small-variance form yields the small-variance ceiling
 \begin{equation}
@@ -88,6 +118,16 @@ at which limit $N_e/N = e^{-4\kappa_{\max}V_A} = N^{-1/2}$. Beyond this limit, m
 \subsection{The retention factor \texorpdfstring{$Z$}{Z}}\label{app:B_Z}
 In an ancestor-centered perspective, the retention factor $Z$ is the additive genetic variance among successfully reproducing parents (weighted by their offspring output) divided by the cohort variance $V_A$. In a gene-centered perspective, $Z$ is the per-generation retention of a neutral allele's statistical association with its selected background (the factor $G$ of Santiago and Caballero~\cite{santiago1995}). Defining a stationary retention factor $Z$ requires that allele frequencies at selected loci change negligibly over the timescale on which the background association decays~\cite{barton1998,barton2000}, as holds at mutation--selection--drift balance.
 
+\claude{The retention factor sets the cumulative transmission factor. Let $h_t$ be the expected breeding value of the copy's carrier in generation $t$, with $h_0 = z - \bar{z}$. An offspring that inherits the copy receives half of its carrier's expected breeding value and half of its mate's, which is $r_{mf}h_t$ when mates' breeding values are correlated by $r_{mf}$, and selection in generation $t$ retains a fraction $Z_t$ of the association, so that $h_{t+1} = \tfrac12 Z_t(1 + r_{mf})h_t$. Summing the carriers' expected advantages over the lineage gives, in general,}
+\begin{equation}
+    Q = \frac{1}{h_0}\sum_{t=0}^{\infty} h_t = \sum_{t=0}^{\infty}\,\prod_{\tau=0}^{t-1}\frac{Z_\tau(1 + r_{mf})}{2}.
+\end{equation}
+\claude{With the retention factor constant across generations, as Santiago and Caballero assume}~\cite{santiago1995}\claude{, the series is geometric with ratio $Z(1 + r_{mf})/2 < 1$ and sums to Equation}~\eqref{eq:Q}\claude{ of the main text,}
+\begin{equation}
+    Q = \frac{2}{2 - Z(1 + r_{mf})}. \label{eq:B_Q}
+\end{equation}
+\claude{At $Z = 1$ and $r_{mf} = 0$, $Q = 2$, the series of Equation}~\eqref{eq:B_R_linear}\claude{.}
+
 Under multiplicative fitness, weighting parents by their expected offspring $e^{z}$ applies an exponential tilt with parameter $\psi = 1$ to the distribution of $z$. Letting $K(\psi) = \ln \mathbb{E}[e^{\psi z}]$ denote the cumulant-generating function of $z$, the variance of the offspring-weighted parent distribution is $K''(1)$, while $V_A = K''(0)$, giving
 \begin{equation}
     Z = \frac{K''(1)}{K''(0)}. \label{eq:Zcgf}
@@ -98,7 +138,15 @@ When $z$ is strictly Gaussian, $K(\psi) = \psi\bar{z} + \tfrac12\psi^2V_A$, so $
 \end{equation}
 showing that positive skewness in breeding values ($K'''(0) > 0$) raises $Z$ above 1 (\autoref{sec:approx}).
 
-Now suppose $V_A$ is maintained by rare deleterious alleles at mutation--selection balance. A heterozygous carrier of an allele in selective class $k$ has relative fitness $1 - s_k$, a log-fitness deviation $\ln(1 - s_k)$, and equilibrium frequency $q_k \approx \mu/s_k$. Because cumulants sum across unlinked loci, a rare locus in class $k$ contributes $K_k''(\psi) \approx 2q_k \ln^2(1 - s_k)\,(1 - s_k)^{\psi}$. Applying Equation~\eqref{eq:Zcgf} across classes to leading order in $s_k$ gives
+Now suppose $V_A$ is maintained by rare deleterious alleles at mutation--selection balance. A heterozygous carrier of an allele in selective class $k$ has relative fitness $1 - s_k$, a log-fitness deviation $\ln(1 - s_k)$, and equilibrium frequency $q_k \approx \mu/s_k$. \claude{Take fitness multiplicative within the locus (genotype fitnesses $1$, $1 - s_k$, $(1 - s_k)^2$, which differ from the semidominant $1 - 2s_k$ of Appendix}~\ref{app:msdbapp}\claude{ only by $s_k^2$ in the rare homozygote). Under Hardy--Weinberg proportions the number of mutant copies is binomial with parameters $2$ and $q_k$, so the locus has the exact cumulant-generating function $K_k(\psi) = 2\ln[1 - q_k + q_k(1 - s_k)^{\psi}]$, with}
+\begin{equation}
+    K_k''(\psi) = \frac{2q_k(1-q_k)\ln^2(1 - s_k)\,(1 - s_k)^{\psi}}{\left[1 - q_k + q_k(1 - s_k)^{\psi}\right]^2}, \qquad \frac{K_k''(1)}{K_k''(0)} = \frac{1 - s_k}{(1 - q_ks_k)^2}.
+\end{equation}
+\claude{At mutation--selection balance $q_ks_k \approx \mu$, so the denominator is $1$ to within $2\mu$, and the retention factor of class $k$ is Equation}~\eqref{eq:Z}\claude{ of the main text,}
+\begin{equation}
+    Z_k = 1 - s_k. \label{eq:B_Zk}
+\end{equation}
+Because cumulants sum across unlinked loci, a rare locus in class $k$ contributes $K_k''(\psi) \approx 2q_k \ln^2(1 - s_k)\,(1 - s_k)^{\psi}$. Applying Equation~\eqref{eq:Zcgf} across classes to leading order in $s_k$ gives
 \begin{equation}
     Z = \sum_k \nu_k Z_k, \qquad Z_k = 1 - s_k, \qquad \nu_k = \frac{\varphi_k s_k}{\bar{s}}, \label{eq:Zclass}
 \end{equation}

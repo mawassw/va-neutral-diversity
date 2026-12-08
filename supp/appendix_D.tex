@@ -97,7 +97,16 @@ Linkage can only lengthen the association between a neutral site and the selecte
 \begin{equation}
     \Lambda_\text{linked} = \kappa_\text{cis}\overline{Q^2}_iv_h, \qquad \Lambda_\text{own} = \kappa_\text{own}Q^2v_h, \qquad \Lambda_\text{unlinked} = Q^2\kappa V_A.
 \end{equation}
-In the primary model $\kappa_\text{cis} = \kappa_\text{own}$ (Appendix~\ref{app:C_split}), so $\Lambda_\text{linked} \ge \Lambda_\text{own}$; furthermore, $\Lambda_\text{unlinked} \ge \Lambda_\text{own}$ since $v_h \le V_A$ and $\kappa \ge \kappa_\text{own}$. Under the multiplicative form of Equation~\eqref{total_red}, $\Omega_i = e^{-(\Lambda_\text{linked} - \Lambda_\text{own})} \le 1$ follows immediately, with equality on a freely recombining chromosome ($\overline{Q^2}_i \to Q^2$), because there no association outlasts an unlinked one, so linkage adds nothing.
+In the primary model $\kappa_\text{cis} = \kappa_\text{own}$ (Appendix~\ref{app:C_split}), so $\Lambda_\text{linked} \ge \Lambda_\text{own}$; furthermore, $\Lambda_\text{unlinked} \ge \Lambda_\text{own}$ since $v_h \le V_A$ and $\kappa \ge \kappa_\text{own}$. \claude{The reduction at unlinked sites at the same retention factor is $(N_e/N)_\text{unlinked} = e^{-\Lambda_\text{unlinked}}$, the exponent of Equation}~\eqref{eq:C_total_red}\claude{ with the haplotype's variance counted at the unlinked factor ($\overline{Q^2}_i = Q^2$, $\kappa_\text{cis} = \kappa_\text{own}$). Dividing Equation}~\eqref{eq:C_total_red}\claude{ by it, in general $\Omega_i = e^{-(\Lambda_\text{linked} - \Lambda_\text{own})}$, which written out is Equation}~\eqref{linked_penalty}\claude{ of the main text,}
+\begin{equation}
+    \Omega_i \equiv \frac{(N_e/N)_i}{(N_e/N)_\text{unlinked}} = \exp\!\left[-v_h\left(\kappa_\text{cis}\,\overline{Q^2}_i - \kappa_\text{own}\,Q^2\right)\right]. \label{eq:D_omega}
+\end{equation}
+Under the multiplicative form of Equation~\eqref{total_red}, $\Omega_i \le 1$ follows immediately\claude{ from $\Lambda_\text{linked} \ge \Lambda_\text{own}$}, with equality on a freely recombining chromosome ($\overline{Q^2}_i \to Q^2$), because there no association outlasts an unlinked one, so linkage adds nothing.
+
+\claude{Neutral sites are spread uniformly over the physical genome, so a site lies on chromosome $i$ with probability $L_i/L_\text{total}$, and the genome-wide reduction is exactly the physical-length-weighted average of the chromosomes' reductions. Because $(N_e/N)_i = \Omega_i\,e^{-Q^2\kappa V_A}$ by Equation}~\eqref{eq:D_omega}\claude{, and the unlinked factor is common to every chromosome, the average gives Equation}~\eqref{eq:genome_linked}\claude{ of the main text,}
+\begin{equation}
+    \mathbb{E}\left[\frac{N_e}{N}\right] = \sum_{i=1}^{n} \frac{L_i}{L_\text{total}} \left(\frac{N_e}{N}\right)_i = \overline{\Omega}\,e^{-Q^2\kappa V_A}, \qquad \overline{\Omega} = \sum_{i=1}^{n} \frac{L_i}{L_\text{total}}\, \Omega_i. \label{eq:D_genome_linked}
+\end{equation}
 
 The bound also holds when the unlinked factor uses the small-variance reciprocal form $1/(1 + \Lambda_\text{unlinked} - \Lambda_\text{own})$, because $e^{-\Lambda_\text{linked}} \le e^{-\Lambda_\text{own}} \le 1/(1+\Lambda_\text{own})$,
 \begin{equation}
