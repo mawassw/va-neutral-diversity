@@ -23,7 +23,8 @@
 #      top axis 100 sqrt(V_A), the SD of breeding value in % of mean fitness; each population
 #      at its hat V_A mode under the multiplicative model at its own alpha
 #   Legends name model and statistic only; equations and limits live in the caption (user,
-#   2026-11-23). Rows of A are labelled by species only; locations are in tab:S_sources.
+#   2026-11-23). Rows of A are labelled "Species (Location)" as in the other figures
+#   (2026-12-07, user: species-only labels read as duplicate hihi and blue tits); B narrowed.
 # 2026-11-18 (user): multiplicative model made the primary series; the small-variance
 # approximation is shown as its limit for small V_A (any smooth fitness architecture).
 # kappa primary (Model B; 1 without a pair bond). Until 2026-10-20 this figure showed
@@ -67,10 +68,7 @@ d <- pops %>%
 row_order <- c(
   "SFW", "HT", "HK", "BTR", "BTP", "BTM", "GTU", "GTN", "CF", "SSP",
   "SV", "KS", "NH", "MK", "RD", "SSH", "BHS", "CSM", "AB")
-# Rows are keyed by population code and labelled by species only (user, 2026-11-23, to keep two
-# panels); populations of a species keep the order of tab:S_sources (Table S3), which gives locations.
-d <- d %>% mutate(label = factor(code, levels = rev(row_order)))
-species_of <- setNames(d$species_lab, d$code)
+d <- d %>% mutate(label = factor(label, levels = rev(label[match(row_order, code)])))
 
 col_np <- "#1B9E77"; col_sm <- "#7570B3"; col_mult <- "#D95F0E"
 key_hpd <- function(data, params, size) {
@@ -104,7 +102,6 @@ pA <- ggplot(d, aes(y = label)) +
                      labels = c("Multiplicative model: mode, 50% and 95% HPD",
                                 "Small-variance approximation: mode",
                                 "Multiplicative bound: mode")) +
-  scale_y_discrete(labels = species_of) +
   ne_log() +
   facet_grid(taxon ~ ., scales = "free_y", space = "free_y", switch = "y") +
   labs(x = ne_lab, y = NULL, tag = "a") +
@@ -140,7 +137,8 @@ pB <- ggplot() +
   scale_x_log10(breaks = c(10^(-3:0), 2), labels = c("0.001", "0.01", "0.1", "1", "2"),
                 expand = c(0, 0),
                 sec.axis = sec_axis(~ 100 * sqrt(.), breaks = sd_brk, labels = paste0(sd_brk, "%"),
-                                    name = "SD of breeding value, % of mean fitness")) +
+                                    name = "SD of breeding value,
+% of mean fitness")) +
   scale_y_log10(breaks = ne_brk, labels = format(ne_brk), expand = c(0, 0)) +
   coord_cartesian(xlim = c(1e-3, 2), ylim = c(0.01, 1.05)) +
   labs(x = expression(italic(V)[A]),
@@ -152,7 +150,7 @@ pB <- ggplot() +
         plot.margin = margin(2, 5, 2, 2, "mm"))
 
 # each legend left-aligned under its own panel
-p <- pA + pB + plot_layout(widths = c(1.15, 1))
+p <- pA + pB + plot_layout(widths = c(1.6, 1))
 
 dir.create("main", showWarnings = FALSE)
 ggsave("main/Fig1_unlinked.pdf", p, width = 178, height = 100, units = "mm", device = cairo_pdf)

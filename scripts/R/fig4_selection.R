@@ -164,9 +164,10 @@ p <- ggplot(d, aes(y = label)) +
   )
 
 # b: posterior probability of failing, baseline and two joint scenarios
-lab_scen <- c(base = "Primary target, assigned DFE, estimate as measured",
-              moderate = "+ 8% of unannotated sequence, 1% tail at s = 0.5, estimate / 2",
-              stronger = "+ 15% of unannotated sequence, 2% tail at s = 0.5, estimate / 3")
+# wrapped so the legend fits under its own (narrow) panel (2026-12-07)
+lab_scen <- c(base = "Primary target,\nassigned DFE,\nestimate as measured",
+              moderate = "+ 8% of unannotated\nsequence, 1% tail at\ns = 0.5, estimate / 2",
+              stronger = "+ 15% of unannotated\nsequence, 2% tail at\ns = 0.5, estimate / 3")
 p_prob <- ggplot(jp, aes(p_fail, label)) +
   geom_vline(xintercept = 0.95, linewidth = 0.3, colour = "grey70") +
   geom_line(aes(group = label), linewidth = 0.3, colour = "grey75") +
@@ -177,16 +178,18 @@ p_prob <- ggplot(jp, aes(p_fail, label)) +
                      expand = expansion(add = 0.04)) +
   facet_grid(taxon ~ ., scales = "free_y", space = "free_y") +
   labs(x = expression(italic(P)(hat(italic(s))^"*" > bar(italic(s)))), y = NULL, tag = "b") +
-  guides(fill = guide_legend(order = 4, ncol = 1)) +
+  guides(fill = guide_legend(order = 4, ncol = 1, theme = theme(legend.key.spacing.y = unit(1.2, "mm")))) +
   theme_genetics(grid_x = TRUE) +
   theme(axis.text.y = element_blank(), axis.ticks.y = element_blank(),
         strip.text.y = element_blank(), strip.background = element_blank(),
         panel.spacing = unit(2.5, "mm"),
         plot.margin = margin(2, 2, 2, 1, "mm"))
 
-p <- (p | p_prob) + plot_layout(widths = c(3.4, 1), guides = "collect") &
+# each legend under its own panel (user, 2026-12-07); not collected
+# each legend under its own panel, not collected (user, 2026-12-07)
+p <- (p | p_prob) + plot_layout(widths = c(2.1, 1)) &
   theme(legend.position = "bottom", legend.direction = "vertical", legend.box = "vertical",
-        legend.justification = "left", legend.spacing.y = unit(0.5, "mm"),
+        legend.justification = c(0, 1), legend.spacing.y = unit(0.5, "mm"),
         legend.margin = margin(0, 0, 0, 0))
 
 dir.create("main", showWarnings = FALSE)
