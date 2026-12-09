@@ -142,10 +142,11 @@ Now suppose $V_A$ is maintained by rare deleterious alleles at mutation--selecti
 \begin{equation}
     K_k''(\psi) = \frac{2q_k(1-q_k)\ln^2(1 - s_k)\,(1 - s_k)^{\psi}}{\left[1 - q_k + q_k(1 - s_k)^{\psi}\right]^2}, \qquad \frac{K_k''(1)}{K_k''(0)} = \frac{1 - s_k}{(1 - q_ks_k)^2}.
 \end{equation}
-\claude{At mutation--selection balance $q_ks_k \approx \mu$, so the denominator is $1$ to within $2\mu$, and the retention factor of class $k$ is Equation}~\eqref{eq:Z}\claude{ of the main text,}
+\claude{At mutation--selection balance $q_ks_k \approx \mu$, so the denominator is $1$ to within $2\mu$, and the retention factor of class $k$ is}
 \begin{equation}
-    Z_k = 1 - s_k. \label{eq:B_Zk}
+    Z_k = 1 - s_k. \label{eq:Z}
 \end{equation}
+\claude{The association with a deleterious allele is thus lost with the carriers that selection removes}~\cite{nordborg1996,charlesworth2012}\claude{, and an unlinked site under random mating has $Q = 2/(1 + s_k) < 2$ (Appendix}~\ref{app:A_purge}\claude{). The main text therefore computes the reduction at unlinked sites at $Z = 1$, which is biased toward passing the diversity test, and uses $Z_k$ only at linked sites.}
 Because cumulants sum across unlinked loci, a rare locus in class $k$ contributes $K_k''(\psi) \approx 2q_k \ln^2(1 - s_k)\,(1 - s_k)^{\psi}$. Applying Equation~\eqref{eq:Zcgf} across classes to leading order in $s_k$ gives
 \begin{equation}
     Z = \sum_k \nu_k Z_k, \qquad Z_k = 1 - s_k, \qquad \nu_k = \frac{\varphi_k s_k}{\bar{s}}, \label{eq:Zclass}

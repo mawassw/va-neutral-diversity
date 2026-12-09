@@ -45,9 +45,9 @@ Suppose deleterious mutations arise at rate $U_d$ per diploid genome per generat
 \begin{equation}
     \mathbb{E}[2q(1-q)] = 8N_e\mu\int_0^1 \frac{e^{4N_es(1-q)} - 1}{e^{4N_es} - 1}\,dq = 8N_e\mu\left(\frac{1}{4N_e s} - \frac{1}{e^{4N_e s} - 1}\right).
 \end{equation}
-\claude{Under the same approximation the denominator of Equation}~\eqref{eq:A_VA_exact}\claude{ is $1$ to first order in $s$. Multiplying by $s^2$, summing over the $L_\text{target}$ sites, and using $U_d = 2\mu L_\text{target}$ gives Equation}~\eqref{eq:VA_MSD}\claude{ of the main text,}
+\claude{Under the same approximation the denominator of Equation}~\eqref{eq:A_VA_exact}\claude{ is $1$ to first order in $s$. Multiplying by $s^2$, summing over the $L_\text{target}$ sites, and using $U_d = 2\mu L_\text{target}$ gives the equilibrium variance for a single effect $s$,}
 \begin{equation}
-    V_A = U_d\,s\left[1 - \frac{4N_es}{e^{4N_es} - 1}\right]. \label{eq:A_VA_MSD}
+    V_A = U_d\,s\left[1 - \frac{4N_es}{e^{4N_es} - 1}\right]. \label{eq:VA_MSD}
 \end{equation}
 The factor in \claude{brackets} lies between 0 and 1. For $N_e s \ll 1$, it expands to $2N_e s$, recovering the neutral mutation--drift variance $V_A \approx 2N_e U_d s^2$~\cite{lynch1986}. For $N_e s \gg 1$, it approaches $1$, because each allele is held near $q = \mu/s$~\cite{mukai1972,charlesworth2012}. \claude{The bracketed factor differs from $1$ by $4N_es/(e^{4N_es} - 1)$, which decays as $4N_es\,e^{-4N_es}$ and is below $5\times10^{-4}$ once $N_es \ge 2.5$, so that dropping it gives Equation}~\eqref{eq:strong}\claude{ of the main text,}
 \begin{equation}
@@ -55,7 +55,7 @@ The factor in \claude{brackets} lies between 0 and 1. For $N_e s \ll 1$, it expa
 \end{equation}
 
 \subsection{Inverting for \texorpdfstring{$s^*$}{s*}}\label{app:A_inversion}
-Because Equation~\eqref{eq:A_VA_MSD} is strictly increasing in $s$ from $0$ to $\infty$, any observed $V_A > 0$ determines a unique single-effect solution $s$. \claude{Setting $V_A = \bar{V}_A$, this solution satisfies exactly}
+Because Equation~\eqref{eq:VA_MSD} is strictly increasing in $s$ from $0$ to $\infty$, any observed $V_A > 0$ determines a unique single-effect solution $s$. \claude{Setting $V_A = \bar{V}_A$, this solution satisfies exactly}
 \begin{equation}
     s = \frac{\bar{V}_A}{U_d}\left[1 - \frac{4N_es}{e^{4N_es} - 1}\right]^{-1} \ge \frac{\bar{V}_A}{U_d}.
 \end{equation}
@@ -70,7 +70,7 @@ Because Equation~\eqref{eq:A_VA_MSD} is strictly increasing in $s$ from $0$ to $
 corresponding to an effective size of only a few individuals for $U_d$ of order 1 and $V_A$ of order 0.1. Both $2N_e s^*$ and $U_d/(2V_A)$ are \claude{evaluated for the study populations with a diversity estimate (Results and Supplementary Results).}
 
 \subsection{Distributions of fitness effects}\label{app:A_dfe}
-Summing Equation~\eqref{eq:A_VA_MSD} over selective classes gives the stationary variance maintained under a DFE:
+Summing Equation~\eqref{eq:VA_MSD} over selective classes gives the stationary variance maintained under a DFE:
 \begin{equation}
     V_A^{\text{DFE}} = U_d \sum_k \varphi_k\, s_k\left(1 - \frac{4N_e s_k}{e^{4N_e s_k} - 1}\right) \le U_d\,\bar{s}.
 \label{eq:VA_forward}

@@ -13,7 +13,7 @@
 % not the V_A posterior. Accessions from genomic_data/*/assembly_data_report.jsonl; maps from
 % data/raw/species.xlsx (red deer identified from the map length); mu_direct relatives from
 % data/mutation_rate_sources.csv; pi from data/pi_literature.csv and Lewin & Eyre-Walker STable3.
-% All three tables are longtables rather than floats, so each starts where it is written (under the
+% All supplementary tables are longtables rather than floats, so each starts where it is written (under the
 % section heading or the previous table) and breaks across pages; the section opens on a new page.
 \clearpage
 \section*{Supplementary Tables}
@@ -91,6 +91,35 @@ Snow voles (Graub\"unden) & GCF\_950005125.1 (mChiNiv1.1)~\cite{janzekovic2025} 
 Red squirrels (Kluane) & GCA\_057657825.1 (mTamHud3.hap1) & --- & \emph{Cavia aperea}~\cite{bergeron2023} & --- & --- & --- \\
 \end{longtable}
 \endgroup
+
+% Notes to Table S3: assembly, map and chromosome-matching provenance, moved from Materials and Methods
+% (via Supplementary Methods) on 2026-12-09 (section-level pass). Text moved verbatim keeps its \claude{} marks.
+{\footnotesize\noindent\claude{\textit{Notes.} Assemblies. Sixteen populations have an annotated chromosome-level assembly, representing their own species in all cases except the yellow baboons and Soay sheep, for which the olive baboon (\emph{Papio anubis}) and domestic sheep (\emph{Ovis aries}, Rambouillet) reference assemblies were used, respectively.} The spotted hyena and hihi assemblies are annotated only at the scaffold level, with the hihi annotation taken from the B10K consortium~\cite{feng2020}. \claude{For these two assemblies, the total genome-wide CDS length was scaled by} the autosomal CDS fraction of their nearest chromosome-level relatives: $0.965$ for the hyena (from the meerkat) and $0.948$ for the hihi (the mean across the collared flycatcher, great tit, song sparrow, and blue tit assemblies). Because the B10K hihi annotation \claude{includes only CDS features, its UTR and non-coding RNA fractions were imputed from} the mean of the four chromosome-level passerine assemblies. \claude{Maps.} \claude{The yellow baboon map is that of a captive \emph{Papio hamadryas} colony}~\cite{rogers2000}\claude{, with chromosomes 5, 12, and 18 substituted from its second-generation revision}~\cite{cox2006}\claude{.} The rhesus macaque map~\cite{versoza2024} is male-only and from a captive colony of Indian origin rather than the Cayo Santiago population; because female recombination rates exceed male rates in most mammals, it overstates the linked reduction, which biases the diversity test toward passing. All other maps are sex-averaged (unconfirmed for the baboon map). \claude{Chromosome matching. Linkage groups were matched to assembly chromosomes by name,} and microchromosomes and other ambiguous groups by concordance between physical and genetic map length. For the song sparrow, whose assembly numbers chromosomes by physical size, each chromosome was assigned to the great tit chromosome~\cite{laine2016} sharing the plurality of its annotated protein-coding genes (shared fraction $0.59$ to $1.0$), and through it to the corresponding song sparrow linkage group.\par}
+
+% Moved from Materials and Methods (sec:pi_methods) on 2026-12-09 (section-level pass, user); a longtable
+% like the other supplementary tables, so it prints here as Table S4, in first-citation order.
+\begingroup
+\small
+\setlength{\LTcapwidth}{\textwidth}
+\begin{longtable}{p{7.4cm}ccp{3.6cm}}
+\caption{\textbf{Sources of error in the diversity ratio alter the apparent diversity gap in both directions.} Directions indicate how each source of error shifts observed diversity $\pi_\text{obs}$, the estimated diversity ratio $\hat{\delta} = \pi_\text{obs}/(4\mu N_c)$, and the apparent gap between predicted and observed diversity. Dashes indicate no directional effect.}\label{tab:bias}\\
+\toprule
+Source of error & $\pi_\text{obs}$ & $\hat{\delta}$ & Apparent gap \\
+\midrule
+\endfirsthead
+\bottomrule
+\endlastfoot
+Long-term $N_{eC}$ above contemporary census (recent bottlenecks, fragmentation) & $\uparrow$ & $\uparrow$ & Narrows \\
+Harmonic mean number of breeders over the genealogy below contemporary census (past bottlenecks, range expansion) & $\downarrow$ & $\downarrow$ & Widens \\
+Cryptic immigration & $\uparrow$ & $\uparrow$ & Narrows \\
+Census and diversity measured on different timescales & --- & Either & Either \\
+Total census $N_c$ in place of breeding adults (factor of 2--10) & --- & $\downarrow$ & Widens \\
+Bird census sizes from body mass predicted from length ($\sim 1.2$ orders low) & --- & $\uparrow$ & Narrows \\
+Background selection at sites treated as neutral & $\downarrow$ & $\downarrow$ & Widens \\
+Misestimated per-site mutation rate $\mu$ & --- & Either & Does not resolve gap \\
+\end{longtable}
+\endgroup
+
 
 % Moved from Appendix D (app:D_limits) on 2026-11-19 so that supplementary tables print in citation
 % order (notation, models, sources, linked limits); cited only from app:D_limits.

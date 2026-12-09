@@ -676,6 +676,22 @@ $V_A$ as input. Not competitors.
    diagnosis targets; the remainder needs content cuts (candidates listed in the 2026-12-09 hand-off).
    Abstract says "We" while the body says "I" (not changed). Table S3 could gain a DFE column (the
    assignment is in `supp_methods_data.tex` and `data/dfe_assignment.csv`).
+   **Section-level pass (2026-12-09, user list, all items verified):** Abstract without the set sizes;
+   Introduction ¶2–3 merged (Woolliams, "theories of drift differ" and two-perspectives sentences cut,
+   so LD is now defined only in Theory); `eq:VA_MSD` → Appendix A, the retention block with `eq:Z` →
+   Appendix B (`app:B_Z`), `total_red` → Appendix D (`app:D_total`); two-levels, total-genotypic-variance
+   and demographic-ratio sentences cut from Theory (N_eV dropped from the notation table); Results
+   `sec:res_unlinked` has two sentences on model vs approximation, the linkage paragraph has only the
+   share, required variance and HPD verdict (narrowest margins and the s* refit in Supplementary Results),
+   single-factor counts and the bird–mammal hinge in Supplementary Results, Fig. 1 and 4 captions halved;
+   Methods provenance in notes under Table S3, `tab:bias` is Table S4 (`tab:linked_limits` now S5), the
+   Corsican passage and bird-density recomputation in Supplementary Methods; Discussion ¶3 halved, ¶4
+   without the re-listed scenarios, ¶5 without the blue tits, ¶6 without the narrowest-margins and
+   "unknown direction" sentences (engen2005 and charmantier2016 no longer cited). Two list items were
+   deliberately not applied because the user's own additions of the same day override them: the
+   70–95% finite-population sentence stays in Results (addition 2), and the stronger joint scenario is
+   not reinstated as a clause (addition 4). Main text now 9,401 words (Abstract 244, Introduction 1,169,
+   Theory 2,361, Methods 2,282, Results 1,736, Discussion 1,609).
 
 ## Venue and prose authority
 
