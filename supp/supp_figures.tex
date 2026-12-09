@@ -17,12 +17,12 @@
     \setcounter{figure}{0}
     \renewcommand{\thefigure}{S\arabic{figure}}
 \fi
-% Supplementary figures (added 2026-10-20 with the Results draft), numbered S1, S2, ... by
-% \beginsupplement in _main.tex, in order of first citation in the main text (S_ceiling and S_kappa from
-% Theory, the rest from Results). 2026-11-19 (Fix 4): S_ceiling now precedes S_kappa, because Theory
-% sec:conditions (which cites S_ceiling) now precedes the mating-system text (which cites S_kappa).
-% 2026-11-23 (user): S_required (the curve of the variance a deficit requires, the main Figure 2 until then)
-% comes first, cited from Theory sec:onemodel at eq:vamax_mult.
+% Supplementary figures, numbered S1, S2, ... by \beginsupplement in _main.tex, in order of first citation:
+% the main text (Theory, Methods, Results), then the appendices, then the Supplementary Results notes.
+% 2026-12-09 (user, submission compaction): the linked figure (main Figure 3, Fig2_linked) moved here as
+% fig:S_linked; order rebuilt (S_required, S_maintenance_joint, S_linked, S_rescaling_linked from the main
+% text; S_ceiling, S_kappa, S_maps from Appendices B-D; S_omega, S_fgene, S_noncoding_linked, S_gap,
+% S_noncoding from the notes).
 
 \input{supp/supp_methods}
 \input{supp/supp_methods_data}
@@ -35,6 +35,27 @@
     \includegraphics[width=0.7\textwidth]{FigS_required}
     \caption{\textbf{The minimum variance that could account for a diversity deficit increases only with the logarithm of the deficit.} Orange band: the minimum $V_A$ that could account for a diversity ratio $\delta$, the reciprocal of the deficit, under the multiplicative bound, between $\kappa_\text{max} = 1$ (upper line, random mating) and 2 (lower line, strict monogamy). Teal lines: the same with linkage for each of the nine mapped populations at its assigned empirical DFE (solid, birds; dashed, mammals). Points: the nine populations with $\pi$ and a census size, at $\hat{\delta}$ and the posterior mode of $\hat{V}_A$, with bars over the 95\% HPD interval of $\hat{V}_A$ (vertical) and the 95\% CI of the mutation rate (horizontal); filled, random mating; open, social monogamy. A population would pass the diversity test where its estimate reaches the line for its mating system, or with linkage its own teal line.}
     \label{fig:S_required}
+\end{figure}
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=\textwidth]{FigS_maintenance_joint}
+    \caption{\textbf{Combined departures in the target, the tail of large effects and the estimate bring the median population close to passing the maintenance test, but most populations pass only when all three are large.} (a--e) Number of the 18 populations with an annotated assembly in which the measured variance, divided by the inflation factor, still exceeds the variance MSDB maintains, at the posterior mode of $\hat{V}_A$ and the point value of the direct mutation rate. Rows: deleterious target, either the primary doubled autosomal exome or the annotated functional sequence plus a fraction $\zeta$ of the unannotated sequence (Annotated, $\zeta = 0$; +3\%, +8\% and +15\%). Columns: percentage of new mutations given a heterozygous effect of 0.5, the rest following the assigned DFE. Panels: factor by which the pedigree estimate is taken to overstate the long-term variance. Outlined cells: the moderate joint scenario of Results (b) and the stronger scenario of Supplementary Results (c). (f) Inflation of the estimate that each population would require to pass, at three combinations of target and tail; vertical line: no inflation.}
+    \label{fig:S_maintenance_joint}
+\end{figure}
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=\textwidth]{FigS_linked}
+    \caption{\textbf{Linkage amplifies the reduction in effective size, yet the measured variance still accounts for a small part of each observed deficit.} Genome-wide $N_e/N$ for the nine populations with linkage maps. Open circles: unlinked, multiplicative bound, mode and 95\% HPD. Purple: with linkage, at the empirical DFE assigned to each population (Methods); dot at the mode, bar over the 95\% HPD of $\hat{V}_A$. Orange diamonds: the observed diversity ratio, $\hat{\delta}$, with bars over the 95\% CI of the mutation rate. Red deer and yellow baboons lack an own-species census size, and Soay sheep a diversity estimate.}
+    \label{fig:S_linked}
+\end{figure}
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.85\textwidth]{FigS_rescaling_linked}
+    \caption{\textbf{Linkage narrows the gap between the two tests but does not resolve it.} As Figure~\ref{fig:rescaling}, with linkage, for the six populations with both an observed deficit and a linkage map (collared flycatchers, rhesus macaques, song sparrows, bighorn sheep and both great tit populations). Blue: $\bar{V}_A/(U_d\bar{s})$. Orange dashed: predicted relative to observed diversity, unlinked, under the multiplicative bound. Green: the same with linkage, multiplied by $\overline{\Omega}(\bar{V}_A)$ at the same assigned DFE, so that both tests share a single distribution of effects. Open circle: the average at $c = U_d\bar{s}/\hat{V}_A$, where the variance equals what that DFE maintains, the self-consistent prediction of MSDB with background selection. Bold: species averages of the $\log_{10}$ ratio (great tits averaged first); faint: populations.}
+    \label{fig:S_rescaling_linked}
 \end{figure}
 
 \begin{figure}[h!]
@@ -53,6 +74,13 @@
 
 \begin{figure}[h!]
     \centering
+    \includegraphics[width=\textwidth]{FigS_maps}
+    \caption{\textbf{The linear map and the mid-segment value depart from the Haldane average only on long maps with fast purging, and the mid-segment value briefly overshoots on short ones.} Each value is relative to the Haldane chromosome average $\overline{Q^2}_\text{H}$ used in the analysis, for a single class of deleterious mutations purged at rate $s$. (a) Against map length, at three purging rates. Solid: the linear-map value at the middle of the segment, as used by Buffalo and Kern; dashed: the linear-map chromosome average. (b) The mid-segment value over map length and purging rate. Dashed line: $M = s$, below which the chromosome approaches complete linkage; dotted line: $M = 1/s$, above which it approaches free recombination.}
+    \label{fig:S_maps}
+\end{figure}
+
+\begin{figure}[h!]
+    \centering
     \includegraphics[width=\textwidth]{FigS_omega}
     \caption{\textbf{The linked factor is steeply nonlinear in the measured variance, and from the maps alone it is similar in birds and mammals}. (a) The linked factor alone, $\overline{\Omega}$, is the share of diversity kept once linkage is added (genome-wide $N_e/N$ with linkage relative to the unlinked value at the same retention factor), for the nine populations with linkage maps, at the empirical DFE assigned to each population. Dot: at the posterior mode of $\hat{V}_A$; bar: over its 95\% HPD. (b) The linked factor $\overline{\Omega}$ from the maps alone, at a uniform selection coefficient $s = 0.01$ and $V_A = 0.1$, with each genome's map length per megabase (cM/Mb) on the left. (c) The linked factor of each chromosome, $\Omega_i$, against its selected target per Morgan, $f_i/M_i$, which sets how much of the chromosome's variance lies close enough to a neutral site to stay associated with it for longer than at an unlinked site, at the same values as (b). Open circles: microchromosomes ($< 20$ Mb).}
     \label{fig:S_omega}
@@ -61,21 +89,14 @@
 \begin{figure}[h!]
     \centering
     \includegraphics[width=\textwidth]{FigS_linked_fgene}
-    \caption{\textbf{Partitioning the variance by gene count leaves the linked results unchanged.} As Figure~\ref{fig:linked}, with the additive variance partitioned among chromosomes by annotated protein-coding gene count rather than by coding length.}
+    \caption{\textbf{Partitioning the variance by gene count leaves the linked results unchanged.} As Figure~\ref{fig:S_linked}, with the additive variance partitioned among chromosomes by annotated protein-coding gene count rather than by coding length.}
     \label{fig:S_fgene}
 \end{figure}
 
 \begin{figure}[h!]
     \centering
-    \includegraphics[width=0.68\textwidth]{FigS_noncoding}
-    \caption{\textbf{A larger functional target eases but does not remove the maintenance excess.} The deleterious target is the annotated functional sequence (coding sequence, untranslated regions and non-coding RNA exons) plus a fraction $\zeta$ of the remaining, unannotated sequence. The measured variance relative to the variance MSDB maintains at the assigned empirical DFE, $\hat{V}_A/(U_d\bar{s})$, at the posterior mode of $\hat{V}_A$ and the direct mutation rate, for the 18 populations with an annotated assembly. Faint lines: populations, colored by taxon; bold line: median; open circles: the value of $\zeta$ at which each population's target equals the doubled autosomal exome used in the main text, which for most populations is smaller than the annotation alone (gray). Solid vertical line: annotation only; dashed vertical line: the median of the open circles; horizontal line: the variance MSDB maintains.}
-    \label{fig:S_noncoding}
-\end{figure}
-
-\begin{figure}[h!]
-    \centering
     \includegraphics[width=\textwidth]{FigS_noncoding_linked}
-    \caption{\textbf{A larger functional target barely moves the linked prediction.} Genome-wide $N_e/N$ with linkage for the nine mapped populations, with the variance partitioned among chromosomes by the target of Figure~\ref{fig:S_noncoding} (annotated functional sequence plus a fraction $\zeta$ of the unannotated sequence), at the posterior mode of $\hat{V}_A$ and the assigned DFE. Dashed gray: the coding-length partition of Figure~\ref{fig:linked}; orange: observed diversity ratio, where available.}
+    \caption{\textbf{A larger functional target barely moves the linked prediction.} Genome-wide $N_e/N$ with linkage for the nine mapped populations, with the variance partitioned among chromosomes by the target of Figure~\ref{fig:S_noncoding} (annotated functional sequence plus a fraction $\zeta$ of the unannotated sequence), at the posterior mode of $\hat{V}_A$ and the assigned DFE. Dashed gray: the coding-length partition of Figure~\ref{fig:S_linked}; orange: observed diversity ratio, where available.}
     \label{fig:S_noncoding_linked}
 \end{figure}
 
@@ -88,23 +109,9 @@
 
 \begin{figure}[h!]
     \centering
-    \includegraphics[width=\textwidth]{FigS_maintenance_joint}
-    \caption{\textbf{Combined departures in the target, the tail of large effects and the estimate bring the median population close to passing the maintenance test, but most populations pass only when all three are large.} (a--e) Number of the 18 populations with an annotated assembly in which the measured variance, divided by the inflation factor, still exceeds the variance MSDB maintains, at the posterior mode of $\hat{V}_A$ and the point value of the direct mutation rate. Rows: deleterious target, either the primary doubled autosomal exome or the annotated functional sequence plus a fraction $\zeta$ of the unannotated sequence (Annotated, $\zeta = 0$; +3\%, +8\% and +15\%). Columns: percentage of new mutations given a heterozygous effect of 0.5, the rest following the assigned DFE. Panels: factor by which the pedigree estimate is taken to overstate the long-term variance. Outlined cells: the moderate (b) and stronger (c) joint scenarios reported in Results. (f) Inflation of the estimate that each population would require to pass, at three combinations of target and tail; vertical line: no inflation.}
-    \label{fig:S_maintenance_joint}
-\end{figure}
-
-\begin{figure}[h!]
-    \centering
-    \includegraphics[width=0.85\textwidth]{FigS_rescaling_linked}
-    \caption{\textbf{Linkage narrows the gap between the two tests but does not resolve it.} As Figure~\ref{fig:rescaling}, with linkage, for the six populations with both an observed deficit and a linkage map (collared flycatchers, rhesus macaques, song sparrows, bighorn sheep and both great tit populations). Blue: $\bar{V}_A/(U_d\bar{s})$. Orange dashed: predicted relative to observed diversity, unlinked, under the multiplicative bound. Green: the same with linkage, multiplied by $\overline{\Omega}(\bar{V}_A)$ at the same assigned DFE, so that both tests share a single distribution of effects. Open circle: the average at $c = U_d\bar{s}/\hat{V}_A$, where the variance equals what that DFE maintains, the self-consistent prediction of MSDB with background selection. Bold: species averages of the $\log_{10}$ ratio (great tits averaged first); faint: populations.}
-    \label{fig:S_rescaling_linked}
-\end{figure}
-
-\begin{figure}[h!]
-    \centering
-    \includegraphics[width=\textwidth]{FigS_maps}
-    \caption{\textbf{The linear map and the mid-segment value depart from the Haldane average only on long maps with fast purging, and the mid-segment value briefly overshoots on short ones.} Each value is relative to the Haldane chromosome average $\overline{Q^2}_\text{H}$ used in the analysis, for a single class of deleterious mutations purged at rate $s$. (a) Against map length, at three purging rates. Solid: the linear-map value at the middle of the segment, as used by Buffalo and Kern; dashed: the linear-map chromosome average. (b) The mid-segment value over map length and purging rate. Dashed line: $M = s$, below which the chromosome approaches complete linkage; dotted line: $M = 1/s$, above which it approaches free recombination.}
-    \label{fig:S_maps}
+    \includegraphics[width=0.68\textwidth]{FigS_noncoding}
+    \caption{\textbf{A larger functional target eases but does not remove the maintenance excess.} The deleterious target is the annotated functional sequence (coding sequence, untranslated regions and non-coding RNA exons) plus a fraction $\zeta$ of the remaining, unannotated sequence. The measured variance relative to the variance MSDB maintains at the assigned empirical DFE, $\hat{V}_A/(U_d\bar{s})$, at the posterior mode of $\hat{V}_A$ and the direct mutation rate, for the 18 populations with an annotated assembly. Faint lines: populations, colored by taxon; bold line: median; open circles: the value of $\zeta$ at which each population's target equals the doubled autosomal exome used in the main text, which for most populations is smaller than the annotation alone (gray). Solid vertical line: annotation only; dashed vertical line: the median of the open circles; horizontal line: the variance MSDB maintains.}
+    \label{fig:S_noncoding}
 \end{figure}
 
 \ifdefined\isMainDocument

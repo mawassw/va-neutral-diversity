@@ -22,11 +22,14 @@
 #               (Before 2026-10-20: one band per taxon over every DFE used.)
 #   grey        s* > 1: V_A > U_d, which no selection coefficient can maintain
 #   b (right)   posterior probability that the estimate exceeds the variance MSDB
-#               maintains, P(s* > s_bar), at baseline and under the moderate and
-#               stronger joint scenarios of sens_maintenance_joint.R (read from
-#               data/processed/maintenance_joint_sensitivity_bypop.csv, so the three
+#               maintains, P(s* > s_bar), at baseline and under the moderate joint
+#               scenario of sens_maintenance_joint.R (read from
+#               data/processed/maintenance_joint_sensitivity_bypop.csv, so both
 #               probabilities come from one set of draws; added 2026-12-04). Under a
 #               scenario s* = (V_A / k) / U_d(zeta) and s_bar includes the tail.
+#               2026-12-09 (user): the stronger scenario left the main text, so it is
+#               no longer drawn here (Fig. S_maintenance_joint and Supplementary
+#               Results keep it).
 # The strong-selection limit holds here: 2 N_e s* >> 1 wherever pi gives N_e.
 # ==============================================================================
 
@@ -93,13 +96,12 @@ d <- pops %>%
 scen_def <- tibble::tribble(
   ~target,   ~p_tail, ~k_inflation, ~scen,
   "current", 0,       1,            "base",
-  "0.08",    0.01,    2,            "moderate",
-  "0.15",    0.02,    3,            "stronger")
+  "0.08",    0.01,    2,            "moderate")
 jp <- read.csv("data/processed/maintenance_joint_sensitivity_bypop.csv",
                colClasses = c(target = "character")) %>%
   inner_join(scen_def, by = c("target", "p_tail", "k_inflation")) %>%
   select(code, scen, p_fail)
-stopifnot(nrow(jp) == 3 * nrow(d))
+stopifnot(nrow(jp) == 2 * nrow(d))
 
 row_order <- c(
   "SFW", "HT", "HK", "BTR", "BTP", "BTM", "GTU", "GTN", "CF", "SSP",
@@ -163,16 +165,15 @@ p <- ggplot(d, aes(y = label)) +
     plot.margin = margin(2, 1, 2, 2, "mm")
   )
 
-# b: posterior probability of failing, baseline and two joint scenarios
+# b: posterior probability of failing, baseline and the moderate joint scenario
 # wrapped so the legend fits under its own (narrow) panel (2026-12-07)
 lab_scen <- c(base = "Primary target,\nassigned DFE,\nestimate as measured",
-              moderate = "+ 8% of unannotated\nsequence, 1% tail at\ns = 0.5, estimate / 2",
-              stronger = "+ 15% of unannotated\nsequence, 2% tail at\ns = 0.5, estimate / 3")
+              moderate = "+ 8% of unannotated\nsequence, 1% tail at\ns = 0.5, estimate / 2")
 p_prob <- ggplot(jp, aes(p_fail, label)) +
   geom_vline(xintercept = 0.95, linewidth = 0.3, colour = "grey70") +
   geom_line(aes(group = label), linewidth = 0.3, colour = "grey75") +
   geom_point(aes(fill = scen), shape = 21, size = 1.9, stroke = 0.35, colour = "black") +
-  scale_fill_manual(values = c(base = "black", moderate = "grey60", stronger = "white"),
+  scale_fill_manual(values = c(base = "black", moderate = "grey60"),
                     labels = lab_scen, name = NULL) +
   scale_x_continuous(limits = c(0, 1), breaks = c(0, 0.5, 1), labels = c("0", "0.5", "1"),
                      expand = expansion(add = 0.04)) +
