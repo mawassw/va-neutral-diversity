@@ -1,8 +1,9 @@
 % Supplementary Methods notes (split from supp_figures.tex 2026-12-09, verbatim; \input from there).
 % Supplementary methods: approximations. Bullet lists moved verbatim from Theory sec:approx on 2026-11-20
-% (user); the target item is new (Methods sec:meth_ud cited sec:approx for it).
+% (user); the target item is new (Methods sec:meth_ud cited sec:approx for it). 2026-12-09: Theory
+% sec:approx removed; its opening sentence and its four opposite-direction factors moved here.
 \section*{Supplementary Methods: approximations biased toward passing}
-On the diversity side, the approximations maximize the reduction in effective size that a given $V_A$ causes, and so minimize $V_{A,\delta}$ (\autoref{sec:approx}):
+\claude{The approximations behind both tests were chosen to be biased toward passing each test, so neither a failed test nor the result that no single variance passes both ($c_\text{div} > 1 > c_\text{MSD}$) is a consequence of them.} On the diversity side, the approximations maximize the reduction in effective size that a given $V_A$ causes, and so minimize $V_{A,\delta}$:
 \begin{itemize}
     \item \textbf{Unbounded multiplicative fitness:} The multiplicative bound places no ceiling on family size (\autoref{sec:onemodel}).
     \item \textbf{Maximum mating-system amplification:} The bound uses $\kappa_\text{max} = 2$ under social monogamy, not the smaller $\kappa(\alpha)$ (\autoref{sec:mating}).
@@ -16,5 +17,13 @@ On the maintenance side, the approximations maximize the variance that recurrent
 \begin{itemize}
     \item \textbf{Strong-selection limit:} $U_d\bar{s}$ is the most variance MSDB maintains at any effective size (\autoref{sec:msdb}).
     \item \textbf{Deleterious target:} Every mutation in the primary target, twice the autosomal exome, is treated as deleterious, synonymous sites included (\autoref{sec:meth_ud}).
+\end{itemize}
+
+\claude{Four departures from the model could act in the opposite direction:}
+\begin{itemize}
+    \item \textbf{Right-skewed breeding values:} \claude{If the variance in fitness is concentrated in a few extreme lineages, selection increases their variance among parents and $Z$ can exceed one, which produces more drift than the Gaussian model predicts (Appendix}~\ref{app:B_Z}\claude{).}
+    \item \textbf{Clustered selected sites:} \claude{The linked model places selected and neutral sites uniformly along each chromosome, whereas clustering of functional loci in low-recombination regions strengthens linked selection (Appendix}~\ref{app:D_spatial}\claude{).}
+    \item \textbf{A fluctuating variance:} \claude{Under the multiplicative bound, the coalescence rate is convex in $V_A$, so by Jensen's inequality a variance that fluctuates around a mean $\bar{V}_A$ removes more diversity than a constant variance with that mean. The variance $V_{A,\delta}$ is then a lower limit on the constant variance that produces the same average coalescence rate, $(4\kappa_\text{max})^{-1}\ln \overline{e^{4\kappa_\text{max} V_A(t)}}$, where the bar denotes the average over generations, and not on $\bar{V}_A$ itself (Appendix}~\ref{app:C_required}\claude{).}
+    \item \textbf{An underestimated deleterious mutation rate:} \claude{An underestimate of $U_d$ would overstate $s^* = \bar{V}_A/U_d$, so every maintenance test was repeated with two mutation-rate estimates and with mutational targets that include part of the unannotated sequence (}\autoref{sec:meth_ud}\claude{).}
 \end{itemize}
 

@@ -94,7 +94,7 @@ Robertson~\cite{robertson1961} and Santiago and Caballero~\cite{santiago1995} (r
 \begin{equation}
     \frac{\tilde{N}_e}{N} = \left[\frac{1}{T}\sum_{t=1}^{T} \frac{N}{N_e(t)}\right]^{-1} = \frac{1}{1 + Q^2\bar{V}_A}, \qquad \bar{V}_A = \frac{1}{T}\sum_{t=1}^{T} V_A(t). \label{eq:B_harmonic}
 \end{equation}
-\claude{Under the multiplicative model, $N/N_e(t) = e^{4V_A(t)}$ is convex in $V_A(t)$, so the same average exceeds $e^{4\bar{V}_A}$ by Jensen's inequality.}
+\claude{Under the multiplicative model, $N/N_e(t) = e^{4V_A(t)}$ is convex in $V_A(t)$, so the same average exceeds $e^{4\bar{V}_A}$ by Jensen's inequality, and a fluctuating variance removes more diversity than a constant one with the same mean (Appendix}~\ref{app:C_required}\claude{).}
 
 Incorporating the general mating-system factor $\kappa(\alpha)$ (Equation~\eqref{unlinked_mating}), setting $N_e/N = \delta$, and inverting the small-variance form yields the small-variance ceiling
 \begin{equation}
@@ -122,11 +122,11 @@ In an ancestor-centered perspective, the retention factor $Z$ is the additive ge
 \begin{equation}
     Q = \frac{1}{h_0}\sum_{t=0}^{\infty} h_t = \sum_{t=0}^{\infty}\,\prod_{\tau=0}^{t-1}\frac{Z_\tau(1 + r_{mf})}{2}.
 \end{equation}
-\claude{With the retention factor constant across generations, as Santiago and Caballero assume}~\cite{santiago1995}\claude{, the series is geometric with ratio $Z(1 + r_{mf})/2 < 1$ and sums to Equation}~\eqref{eq:Q}\claude{ of the main text,}
+\claude{With the retention factor constant across generations, as Santiago and Caballero assume}~\cite{santiago1995}\claude{, the series is geometric with ratio $Z(1 + r_{mf})/2 < 1$ and sums to}
 \begin{equation}
-    Q = \frac{2}{2 - Z(1 + r_{mf})}. \label{eq:B_Q}
+    Q = \frac{2}{2 - Z(1 + r_{mf})}. \label{eq:Q}
 \end{equation}
-\claude{At $Z = 1$ and $r_{mf} = 0$, $Q = 2$, the series of Equation}~\eqref{eq:B_R_linear}\claude{.}
+\claude{No estimate of $r_{mf}$ exists, so the main text sets $r_{mf} = 0$, at which $Q = 2/(2 - Z)$, and at $Z = 1$, $Q = 2$, the series of Equation}~\eqref{eq:B_R_linear}\claude{.}
 
 Under multiplicative fitness, weighting parents by their expected offspring $e^{z}$ applies an exponential tilt with parameter $\psi = 1$ to the distribution of $z$. Letting $K(\psi) = \ln \mathbb{E}[e^{\psi z}]$ denote the cumulant-generating function of $z$, the variance of the offspring-weighted parent distribution is $K''(1)$, while $V_A = K''(0)$, giving
 \begin{equation}
@@ -136,7 +136,7 @@ When $z$ is strictly Gaussian, $K(\psi) = \psi\bar{z} + \tfrac12\psi^2V_A$, so $
 \begin{equation}
     Z = 1 + \frac{K'''(0) + \tfrac12 K''''(0) + \dots}{V_A},
 \end{equation}
-showing that positive skewness in breeding values ($K'''(0) > 0$) raises $Z$ above 1 (\autoref{sec:approx}).
+showing that positive skewness in breeding values ($K'''(0) > 0$) raises $Z$ above 1\claude{, which produces more drift than the Gaussian model predicts (Supplementary Methods).}
 
 Now suppose $V_A$ is maintained by rare deleterious alleles at mutation--selection balance. A heterozygous carrier of an allele in selective class $k$ has relative fitness $1 - s_k$, a log-fitness deviation $\ln(1 - s_k)$, and equilibrium frequency $q_k \approx \mu/s_k$. \claude{Take fitness multiplicative within the locus (genotype fitnesses $1$, $1 - s_k$, $(1 - s_k)^2$, which differ from the semidominant $1 - 2s_k$ of Appendix}~\ref{app:msdbapp}\claude{ only by $s_k^2$ in the rare homozygote). Under Hardy--Weinberg proportions the number of mutant copies is binomial with parameters $2$ and $q_k$, so the locus has the exact cumulant-generating function $K_k(\psi) = 2\ln[1 - q_k + q_k(1 - s_k)^{\psi}]$, with}
 \begin{equation}
