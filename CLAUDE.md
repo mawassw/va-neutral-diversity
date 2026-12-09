@@ -73,15 +73,15 @@ paragraph ends on the gap it leaves for wild vertebrates. Fisher may be named be
    At measured values the small-variance form gives $N_e/N$ = 0.22–0.98 (median 0.61; multiplicative 0.53, bound 0.50 — "roughly halves" only with the multiplicative model named); the
    multiplicative model agrees except where $\hat V_A > 0.25$. The first-order inversion's "12–25" /
    "29–6,000" is outside its domain and **must not be quoted**.
-   **Present the snapshot problem through $c$** (Fig. 5; Table 2 `tab:c` reads $c$ as a diagnostic of
-   non-equilibrium). Diversity needs $c \approx 9$ on average (2.4–80, median 14). MSD, evaluated at
+   **Present the snapshot problem through $c$** (Fig. 5; `tab:c` cut 2026-12-09, because every
+   population sits in one cell). Diversity needs $c \approx 9$ on average (2.4–80, median 14). MSD, evaluated at
    each population's assigned empirical $\bar s$ (`data/dfe_assignment.csv`), needs $c \lesssim 0.024$
    on average (0.0017–0.11): a gap of ~390× on average, 108–1,890× per population. No single $c$
    satisfies both.
    **D2:** $\pi$ reflects a harmonic-mean $N_e$ over ~$4N_e$ generations, so the target is the
    time-averaged $\bar V_A$ over the coalescent window (`eq:harmonic`; $1/N$-weighted if $V_A$ and
    $1/N$ covary). Under the exponential form Jensen makes a fluctuating $V_A$ remove at least as much
-   diversity as its mean. **Make explicit that the stationarity the diversity side assumes is what
+   diversity as its mean (Appendices B/C and Supplementary Methods only since 2026-12-09). **Make explicit that the stationarity the diversity side assumes is what
    the MSD side tests.**
 
 **Fisher's theorem is not part of the claim.** FTNS is single-generation and escapable (the
@@ -218,17 +218,19 @@ Retired: $Q_u$, $Q(s)$, $t$, $s_\text{het}$, $\overline{Q^2}_\text{linked}$, $\k
 constant-size, constant-reproduction population (not only Wright–Fisher; Caballero 1994) and part when $N$
 changes (Crow & Denniston 1988). Never call our $N_e$ "the asymptotic variance effective size". The diversity
 verdict reverses only if $N_c$ overstates the harmonic-mean breeders by at least the shortfall (80–31,000×
-unlinked bound; 53–15,000× linked), stated in Results. Under the multiplicative bound a fluctuating $V_A$
+unlinked bound; 53–15,000× linked), stated in Supplementary Results: diversity/linkage (main text since
+2026-12-09: shares and $V_{A,\delta}$ only). Under the multiplicative bound a fluctuating $V_A$
 removes more diversity than its mean (convexity), so $V_{A,\delta}$ constrains $(4\kappa_\text{max})^{-1}\ln
-\overline{e^{4\kappa_\text{max}V_A(t)}}$, not $\bar V_A$; stated in Theory `sec:onemodel` (end of the tail
-paragraph, which already had the Jensen sentence; `sec:unlinked` only qualifies "insensitive to trajectory" to
-the small-variance form) and as the third opposite-direction factor in `sec:approx`.
+\overline{e^{4\kappa_\text{max}V_A(t)}}$, not $\bar V_A$; stated in Appendix B (`app:B_first`), Appendix C
+(`app:C_required`) and as an opposite-direction factor in Supplementary Methods (`supp/supp_methods.tex`);
+not in Theory since 2026-12-09.
 **Finite-population limit of the bound (2026-11-18, user asked to develop):** a population of $N$ realizes
 $e^{-4\kappa_\text{max}V_A}$ only while $8\kappa_\text{max}V_A \lesssim \ln N$ (ancestors $4\sqrt{\kappa_\text{max}V_A}$
 SD out, fraction $e^{-8\kappa_\text{max}V_A}$), i.e. down to $N_e \approx \sqrt N$; beyond it coalescence comes in
 bursts (multiple mergers). Required $V_{A,\delta}$ = 70–95% (median 88%) of that limit with $N_c$, 48–83% with
-$N_c/10$. Appendix B `app:B_tail` + simulation (`scripts/R/check_tail_realization.R`), Theory `sec:onemodel`,
-Results "How large", Discussion ¶7 (Eldon & Wakeley 2006, Diamantidis et al. 2024, Neher & Hallatschek 2013).
+$N_c/10$. Since 2026-12-09 (user): one Results sentence (`sec:res_deficit`, 70–95%) plus Appendix B
+`app:B_tail` + simulation (`scripts/R/check_tail_realization.R`), which keeps the multiple-merger citations
+(Eldon & Wakeley 2006, Diamantidis et al. 2024, Neher & Hallatschek 2013); out of Theory and the Discussion.
 No new symbol for the limit. $c$ covers spatial as well as temporal unrepresentativeness.
 Why not PSMC/SMC++: every genomic $N_e$ already contains $V_A$-driven drift, none gives long-term $N$ (Methods).
 **Blue tits (checked 2026-11-18):** Rouvière is *deciduous* mainland, Pirio *evergreen* Corsica; the
@@ -641,6 +643,39 @@ $V_A$ as input. Not competitors.
    stronger joint scenarios, read from `maintenance_joint_sensitivity_bypop.csv` (one set of draws).
    The posteriors are not redrawn per scenario: target and inflation slide $s^*$ rigidly on the log
    axis, and the tail moves $\bar s$, not $s^*$. Figure now 170 × 142 mm at `\textwidth`.
+   **Superseded 2026-12-09:** panel b shows baseline and moderate only (main text carries only the
+   moderate scenario); the stronger scenario lives in Fig. S_maintenance_joint and Supplementary Results.
+
+17. **Submission compaction (2026-12-09, user adopted a diagnosis; branch `worktree-submission`).**
+   Criterion: a check stays in the main text only if it changes a verdict or the wording of a claim;
+   otherwise one clause and a pointer to a Supplementary Results/Methods note. Decisions:
+   (a) **One currency per test.** Diversity effect: $N_e/N$ under the multiplicative model. Diversity
+   test: share of the deficit (log scale, multiplicative model) and $V_{A,\delta}$ (Fig. 2). Maintenance:
+   share maintained $U_d\bar s/\hat V_A$ and $s^*$ with $P(s^*>\bar s)$ (Fig. 4). Compatibility:
+   $c_\text{MSD}$, $c_\text{div}$ (Fig. 5) and the 108–1,890× gap. Main text no longer quotes shortfall
+   factors, the $N_c$-overstatement factor, $s^*/\bar s$ = 21, joint "median ratio" values, $P(s^*>1)$,
+   verbal restatements of $c$, or the $c \approx 3.9$ crossing (all in `supp/supp_results.tex`).
+   (b) **One form per statement:** model for what the estimates predict, bound for what a deficit
+   requires; small-variance approximation named once in `sec:res_unlinked` (Charlesworth & Jensen
+   anchor), otherwise Table 1 and the supplement. Direct μ in the main text; phylogenetic μ in the
+   supplement (new number: same 16 fail, median share maintained 6.5%).
+   (c) Linkage and mating system are checks on the diversity result: Results linkage is one paragraph
+   in `sec:res_deficit` (label `sec:res_linked` kept); `Fig2_linked` → `supp/FigS_linked`
+   (`fig:S_linked`); Theory `sec:extensions` one short subsection; displays `eq:Q` ($r_{mf}$ form),
+   `unlinked_mating`, `total_red`, `linked_penalty`, `eq:genome_linked` moved to Appendices B–D with
+   labels unchanged. (d) `tab:c` cut; `sec:approx` cut (Supplementary Methods, `supp/supp_methods.tex`,
+   with the four opposite-direction factors). (e) Theory drops Jensen, the √N limit, $r_{mf}$, weak
+   selection, which-$N_e$ detail, $Z > 1$ (appendices). (f) Only the moderate joint scenario in the
+   main text (Results, Discussion ¶4, Abstract, Introduction); the maintenance verdict is "firm" in the
+   7 populations with $P \ge 0.95$ under it and provisional for the median. (g) Supplementary notes
+   split into `supp/supp_methods.tex` (approximations), `supp/supp_methods_data.tex` (data and inputs
+   moved from Methods), `supp/supp_results.tex` (diversity, linkage, maintenance), all `\input` from
+   `supp_figures.tex`. Main text 14,800 → 10,340 words (scratch counter: comments, math as one token);
+   Theory 2,606, Methods 2,395, Results 1,837, Discussion 1,945, Introduction 1,312 (merges only),
+   Abstract 249. **Open:** Theory, Methods, Discussion and Introduction are ~1,100 words over the
+   diagnosis targets; the remainder needs content cuts (candidates listed in the 2026-12-09 hand-off).
+   Abstract says "We" while the body says "I" (not changed). Table S3 could gain a DFE column (the
+   assignment is in `supp_methods_data.tex` and `data/dfe_assignment.csv`).
 
 ## Venue and prose authority
 
@@ -662,8 +697,8 @@ $V_A$ as input. Not competitors.
    multiplicative model, one model family matching Bonnet's log link), then **the two tests as limits
    on $c$** (`sec:conditions`), before any extension.
 2. **Mating-system scalar κ(α)** — modulates the unlinked term by EPP rate α; changes the variance a
-   deficit requires at most twofold. Main text: definition, `eq:kappaB`, limits 2 and 9/8, bound at
-   $\kappa_\text{max}$; everything else in Appendix C.
+   deficit requires at most twofold. Main text: definition in words, limits 2 and 9/8, bound at
+   $\kappa_\text{max}$ (`eq:kappaB` and `unlinked_mating` displayed in Appendix C since 2026-12-09).
 3. **Linked term** — chromosome-local variance $v_i$ over map length $M_i$, via position-averaged
    $\overline{Q^2}$ (derivation and `eq:haldane_avg` in Appendix D); exponential composite
    $(N_e/N)_i = \exp\{-[\kappa_\text{cis}\overline{Q^2}_iv_h + Q^2(\kappa V_A - \kappa_\text{own}v_h)]\}$,
@@ -681,7 +716,7 @@ project#3/
 │   ├── linked.R          # linked analysis (DFEs, Haldane Q², ne_linked)
 │   ├── theme_genetics.R  # figure style
 │   ├── fig1_unlinked.R … fig5_rescaling.R → main/Fig1–5
-│   ├── fig2_linked.R also → supp/FigS_omega, FigS_linked_fgene
+│   ├── fig2_linked.R → supp/FigS_linked (main panel, since 2026-12-09), FigS_omega, FigS_linked_fgene
 │   ├── fig3_ceiling.R also → supp/FigS_required, FigS_ceiling
 │   ├── figS_gap.R, figS_rescaling_linked.R → supp/
 │   ├── tab_reduction.R   → manuscript/tables/tab_reduction.tex
@@ -695,7 +730,9 @@ project#3/
 ├── genomic_data/          # NCBI annotations (gitignored)
 ├── main/                  # main-text figures
 ├── supp/                  # supplementary figures + appendix_A–D.tex, notation.tex,
-│                          #   supp_figures.tex, supp_tables.tex (\input from _main.tex)
+│                          #   supp_figures.tex, supp_tables.tex (\input from _main.tex);
+│                          #   supp_methods.tex, supp_methods_data.tex, supp_results.tex
+│                          #   (\input from supp_figures.tex)
 ├── poster/                # frozen
 └── manuscript/
     ├── _main.tex          # ROOT. latexmk -pdf manuscript/_main.tex (from repo root)
@@ -718,10 +755,11 @@ project#3/
    `mu_1` and selects nonexistent `Species.y`; fix = match line 86). Its Z (`1 - Vm/Va`), hardcoded
    `s_het`, 20 Mb filter and CNE multipliers are stale. `unlinked.R` must be sourced before it.
    `data_gen_2.R` hardcodes a wrong `root_dir` (guarded).
-4. **Figures are wired** in the `_main.tex` tree: Figs 1–5 in `results.tex`, the supplementary figures
-   in `supp/supp_figures.tex`, cited by `\ref`. Since Fix 5 (2026-11-19) `Fig3_ceiling` (label
-   `fig:ceiling`, least $V_A$ each deficit requires) sits in `sec:res_deficit` and so prints as
-   Figure 2, with `Fig2_linked` as Figure 3; file names were not changed. `fig3_ceiling.R` also writes
+4. **Figures are wired** in the `_main.tex` tree: four main figures in `results.tex`, the supplementary
+   figures in `supp/supp_figures.tex` (in order of first citation), cited by `\ref`. Printed Figures 1–4
+   are `Fig1_unlinked`, `Fig3_ceiling` (label `fig:ceiling`, least $V_A$ each deficit requires),
+   `Fig4_selection` and `Fig5_rescaling`; `Fig2_linked` became `supp/FigS_linked` (`fig:S_linked`) on
+   2026-12-09; file names were not changed. `fig3_ceiling.R` also writes
    `supp/FigS_required` (`fig:S_required`, the curve of $V_{A,\delta}$ against δ) and `supp/FigS_ceiling`
    (`fig:S_ceiling`, the small-variance ceiling).
 5. **Model conventions in code:** κ only from `kappa.R`. Any "V_A needed for a deficit" uses
