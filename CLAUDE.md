@@ -228,7 +228,7 @@ not in Theory since 2026-12-09.
 $e^{-4\kappa_\text{max}V_A}$ only while $8\kappa_\text{max}V_A \lesssim \ln N$ (ancestors $4\sqrt{\kappa_\text{max}V_A}$
 SD out, fraction $e^{-8\kappa_\text{max}V_A}$), i.e. down to $N_e \approx \sqrt N$; beyond it coalescence comes in
 bursts (multiple mergers). Required $V_{A,\delta}$ = 70–95% (median 88%) of that limit with $N_c$, 48–83% with
-$N_c/10$. Since 2026-12-09 (user): one Results sentence (`sec:res_deficit`, 70–95%) plus Appendix B
+$N_c/10$. Since 2026-12-10 (user): Supplementary Results: diversity (70–95%) plus Appendix B
 `app:B_tail` + simulation (`scripts/R/check_tail_realization.R`), which keeps the multiple-merger citations
 (Eldon & Wakeley 2006, Diamantidis et al. 2024, Neher & Hallatschek 2013); out of Theory and the Discussion.
 No new symbol for the limit. $c$ covers spatial as well as temporal unrepresentativeness.
@@ -320,7 +320,7 @@ at linked sites the segment's contribution sets drift.
   "for small $V_A$".
 - No "enter(s)" / "fall(s)". No constraint jargon ("does not bind").
 - Cut sentences that only restate Methods or Theory.
-- **Discussion: no figure citations.** Work as agent ("we", "our") at paragraph openings; mechanism
+- **Discussion: no figure citations.** Work as agent ("I"; single author, no "we/our" anywhere since 2026-12-10) at paragraph openings; mechanism
   in main clause, consequence in a so/which/because clause; **no mirrored sentence pairs**; no
   signpost/enumeration sentences; close paragraphs on an implication; at most one short punch
   sentence every two or three paragraphs.
@@ -378,8 +378,8 @@ at linked sites the segment's contribution sets drift.
   re-explaining; the Discussion pairs each formal lesson (in words) with its comparative finding.
   Homes: $V_A$ scale and δ/"deficit" ($1/\hat\delta$) in `sec:quantity`; $U_d$, $U_d\bar s$ after
   `eq:strong`; $R$ and `eq:ratio` in `sec:unlinked`; $Z = 1$ at `eq:Q`; κ's two ends after
-  `eq:kappaB`; $1/(1-\rho)$ and $\overline{Q^2}_i$ in `sec:linkage`; $\Omega_i$ after
-  `linked_penalty` (Fix 8).
+  `eq:kappaB`; $1/(1-\rho)$ in Appendix D, $\overline{Q^2}_i$, $\Omega_i$ and $\overline\Omega$ in Methods
+  `sec:linked_methods` (since 2026-12-10; Theory `sec:linkage` states the mechanism in words only).
 - **The wording must not stand between the reader and the claim (author, 2026-11-02).** Five checks,
   applied to the whole Discussion on 2026-11-02: (1) **no label for content**, so state a model's
   conditions, not its name, and no symbols or acronym-terms ($c$, δ, $U_d$, "global/local reduction",
@@ -417,7 +417,7 @@ at linked sites the segment's contribution sets drift.
 - **rmt-pca voice items adopted 2026-10-27:** a question opener at most once in Results
   (`sec:res_deficit`); graded plausibility diction ("large but not inconceivable"); an
   "Intuitively," sentence after a formal result; derived (not data) worked numbers allowed in
-  Theory; underbraced factor names in `total_red`; "we" only in Results setup sentences; one
+  Theory; underbraced factor names in `total_red`; first person "I" only (single author); one
   forward bridge at the hinge between the two tests (end of `sec:res_linked` since Fix 5). Not imported:
   sentence-initial "Thus/However", "i.e./e.g.", formulas in captions.
 
@@ -676,7 +676,7 @@ $V_A$ as input. Not competitors.
    Theory 2,606, Methods 2,395, Results 1,837, Discussion 1,945, Introduction 1,312 (merges only),
    Abstract 249. **Open:** Theory, Methods, Discussion and Introduction are ~1,100 words over the
    diagnosis targets; the remainder needs content cuts (candidates listed in the 2026-12-09 hand-off).
-   Abstract says "We" while the body says "I" (not changed). Table S3 could gain a DFE column (the
+   Table S2 (`tab:S_sources`) could gain a DFE column (the
    assignment is in `supp_methods_data.tex` and `data/dfe_assignment.csv`).
    **Section-level pass (2026-12-09, user list, all items verified):** Abstract without the set sizes;
    Introduction ¶2–3 merged (Woolliams, "theories of drift differ" and two-perspectives sentences cut,
@@ -694,6 +694,24 @@ $V_A$ as input. Not competitors.
    70–95% finite-population sentence stays in Results (addition 2), and the stronger joint scenario is
    not reinstated as a clause (addition 4). Main text now 9,401 words (Abstract 244, Introduction 1,169,
    Theory 2,361, Methods 2,282, Results 1,736, Discussion 1,609).
+
+18. **Over-telling pass (2026-12-10, user list; branch `worktree-tighten`).** Theory `sec:linkage` is the
+   mechanism in words only (longer association; variance from the pedigree, persistence from the DFE and map;
+   linkage only lowers diversity; the linked term is an upper limit); $f_i$, $Z_k$, $\overline{Q^2}_i$, $\nu_k$,
+   $\Omega_i$, $\overline\Omega$ are defined in Methods `sec:linked_methods` with pointers to Appendices B and D
+   ($\rho$ survives only in the notation table and Table S4). The Model B / 9/8 sentence, the multiplicative-
+   fitness parenthesis in the $Q = 2$ derivation and the Table S2 pointer are cut from Theory; `tab:models` is
+   now cited from Appendix B `app:B_first` and prints as **Table S4** (order: S1 notation, S2 `tab:S_sources`,
+   S3 `tab:bias`, S4 `tab:models`, S5 `tab:linked_limits`). The known result behind `eq:compat` is said once in
+   Theory (with "at most 4%") and once in Results (the 0.6–5% sentence); Results `sec:res_rescaling` reports only
+   the 108–1,890× gap, the $c_\text{MSD}$/$c_\text{div}$ ranges moved to Supplementary Results: linkage. The
+   70–95% finite-population sentence is out of Results (already in Supplementary Results: diversity). Fig. 2
+   caption ~60 words (no track-position explanation). Introduction ¶3 opens on maintenance ("Selection depletes
+   heritable variance in fitness unless some process replenishes it"); "mapped population" → "population with a
+   linkage map" in Abstract and Introduction (Results/captions keep "mapped", defined in Methods). Single-author
+   voice everywhere: no "we/our" in Abstract, Theory, Discussion or supplementary notes. Discussion ¶3 and ¶5
+   long sentences split. Main text 9,079 words (Abstract 247, Introduction 1,157, Theory 2,091, Methods 2,393,
+   Results 1,584, Discussion 1,607).
 
 ## Venue and prose authority
 

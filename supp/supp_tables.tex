@@ -17,41 +17,6 @@
 % section heading or the previous table) and breaks across pages; the section opens on a new page.
 \clearpage
 \section*{Supplementary Tables}
-% Moved here from Theory sec:unlinked/sec:onemodel on 2026-11-19 (Fix 4, author decision 4); cited
-% once from Theory sec:unlinked, so it prints before tab:S_sources (first cited in Methods).
-\begingroup
-\small
-\setlength{\LTcapwidth}{\textwidth}
-\begin{longtable}{>{\raggedright\arraybackslash}p{2.5cm}>{\raggedright\arraybackslash}p{3.6cm}>{\raggedright\arraybackslash}p{3.0cm}>{\raggedright\arraybackslash}p{2.2cm}>{\raggedright\arraybackslash}p{3.0cm}}
-\caption{\textbf{Theories of drift under selection compute the same quantity, an ancestor's expected long-term genetic contribution $R$, from its heritable selective advantage.} $R$ is the ancestor's share of the population's genes many generations later, relative to an average ancestor's. At linked sites, the long-term contribution that sets drift is that of the chromosomal segment carrying the focal neutral copy, not that of the individual ancestor.}\label{tab:models}\\
-\toprule
-Theory & Expected long-term contribution ($R$) & Persistence of the advantage & Regime of validity & Role in this study \\
-\midrule
-\endfirsthead
-\multicolumn{5}{l}{\textit{Table~\thetable{} (continued)}}\\
-\toprule
-Theory & Expected long-term contribution ($R$) & Persistence of the advantage & Regime of validity & Role in this study \\
-\midrule
-\endhead
-\midrule
-\multicolumn{5}{r}{\textit{Continued on next page}}\\
-\endfoot
-\bottomrule
-\endlastfoot
-\multicolumn{5}{l}{\textit{Unlinked sites: the ancestor's contribution}} \\
-Robertson~\cite{robertson1961}; Santiago and Caballero~\cite{santiago1995} & Linear in the ancestor's breeding value, with slope $Q$ & Constant retention factor $Z$ per generation, treated as a parameter & Small $V_A$; any smooth mapping from breeding value to fitness & Defines $Q$, the small-variance approximation, and $Z_k$ at MSDB \\
-\addlinespace
-Woolliams et al.~\cite{woolliams1999} & Linear in several advantages at once (focal individual and social partner)& Matrix recursion across sexes and partners at retention factor $Z$ & Small $V_A$ & Derives $\kappa(\alpha)$ and partitions its focal, partner, and \textit{cis} components \\
-\addlinespace
-Barton and Etheridge~\cite{barton2011}; Weissman and Barton~\cite{weissman2012} & Exponential in a Gaussian breeding value for log-fitness ($e^{Qz}$) & $Z = 1$ exactly & Any $\mathrm{Var}(z)$ under $w \propto e^{z}$ (given unbounded tail) & Gives the multiplicative model, the multiplicative bound, and $\kappa_\text{max}$\\
-\midrule
-\multicolumn{5}{l}{\textit{Linked sites: the chromosomal segment's contribution}} \\
-Santiago and Caballero~\cite{santiago1998}; Buffalo and Kern~\cite{buffaloKern2024} & Linear in the segment's \textit{cis} breeding value, with slope $1/(1-\rho)$ & Joint decay via recombination and purging, $\rho = (1-r)Z$ per generation & Small segment variance; $Z_k$ set by MSDB & Parameterizes the reduction at linked sites and $\overline{\Omega}$ \\
-\end{longtable}
-\endgroup
-% Added 2026-10-29 (user): the three unlinked theories as computations of one quantity, R, and the
-% division of labor among them; the linked row marks where the ancestor's contribution stops
-% setting drift. Map of cited results only; no new derivation.
 
 \begingroup
 \footnotesize
@@ -92,12 +57,12 @@ Red squirrels (Kluane) & GCA\_057657825.1 (mTamHud3.hap1) & --- & \emph{Cavia ap
 \end{longtable}
 \endgroup
 
-% Notes to Table S3: assembly, map and chromosome-matching provenance, moved from Materials and Methods
+% Notes to Table S2 (tab:S_sources): assembly, map and chromosome-matching provenance, moved from Materials and Methods
 % (via Supplementary Methods) on 2026-12-09 (section-level pass). Text moved verbatim keeps its \claude{} marks.
 {\footnotesize\noindent\claude{\textit{Notes.} Assemblies. Sixteen populations have an annotated chromosome-level assembly, representing their own species in all cases except the yellow baboons and Soay sheep, for which the olive baboon (\emph{Papio anubis}) and domestic sheep (\emph{Ovis aries}, Rambouillet) reference assemblies were used, respectively.} The spotted hyena and hihi assemblies are annotated only at the scaffold level, with the hihi annotation taken from the B10K consortium~\cite{feng2020}. \claude{For these two assemblies, the total genome-wide CDS length was scaled by} the autosomal CDS fraction of their nearest chromosome-level relatives: $0.965$ for the hyena (from the meerkat) and $0.948$ for the hihi (the mean across the collared flycatcher, great tit, song sparrow, and blue tit assemblies). Because the B10K hihi annotation \claude{includes only CDS features, its UTR and non-coding RNA fractions were imputed from} the mean of the four chromosome-level passerine assemblies. \claude{Maps.} \claude{The yellow baboon map is that of a captive \emph{Papio hamadryas} colony}~\cite{rogers2000}\claude{, with chromosomes 5, 12, and 18 substituted from its second-generation revision}~\cite{cox2006}\claude{.} The rhesus macaque map~\cite{versoza2024} is male-only and from a captive colony of Indian origin rather than the Cayo Santiago population; because female recombination rates exceed male rates in most mammals, it overstates the linked reduction, which biases the diversity test toward passing. All other maps are sex-averaged (unconfirmed for the baboon map). \claude{Chromosome matching. Linkage groups were matched to assembly chromosomes by name,} and microchromosomes and other ambiguous groups by concordance between physical and genetic map length. For the song sparrow, whose assembly numbers chromosomes by physical size, each chromosome was assigned to the great tit chromosome~\cite{laine2016} sharing the plurality of its annotated protein-coding genes (shared fraction $0.59$ to $1.0$), and through it to the corresponding song sparrow linkage group.\par}
 
 % Moved from Materials and Methods (sec:pi_methods) on 2026-12-09 (section-level pass, user); a longtable
-% like the other supplementary tables, so it prints here as Table S4, in first-citation order.
+% like the other supplementary tables, so it prints here as Table S3 (since 2026-12-10), in first-citation order.
 \begingroup
 \small
 \setlength{\LTcapwidth}{\textwidth}
@@ -121,8 +86,44 @@ Misestimated per-site mutation rate $\mu$ & --- & Either & Does not resolve gap 
 \endgroup
 
 
+% Moved here from Theory sec:unlinked/sec:onemodel on 2026-11-19 (Fix 4, author decision 4); since
+% 2026-12-10 cited only from Appendix B (app:B_first), so it prints after tab:bias, as Table S4.
+\begingroup
+\small
+\setlength{\LTcapwidth}{\textwidth}
+\begin{longtable}{>{\raggedright\arraybackslash}p{2.5cm}>{\raggedright\arraybackslash}p{3.6cm}>{\raggedright\arraybackslash}p{3.0cm}>{\raggedright\arraybackslash}p{2.2cm}>{\raggedright\arraybackslash}p{3.0cm}}
+\caption{\textbf{Theories of drift under selection compute the same quantity, an ancestor's expected long-term genetic contribution $R$, from its heritable selective advantage.} $R$ is the ancestor's share of the population's genes many generations later, relative to an average ancestor's. At linked sites, the long-term contribution that sets drift is that of the chromosomal segment carrying the focal neutral copy, not that of the individual ancestor.}\label{tab:models}\\
+\toprule
+Theory & Expected long-term contribution ($R$) & Persistence of the advantage & Regime of validity & Role in this study \\
+\midrule
+\endfirsthead
+\multicolumn{5}{l}{\textit{Table~\thetable{} (continued)}}\\
+\toprule
+Theory & Expected long-term contribution ($R$) & Persistence of the advantage & Regime of validity & Role in this study \\
+\midrule
+\endhead
+\midrule
+\multicolumn{5}{r}{\textit{Continued on next page}}\\
+\endfoot
+\bottomrule
+\endlastfoot
+\multicolumn{5}{l}{\textit{Unlinked sites: the ancestor's contribution}} \\
+Robertson~\cite{robertson1961}; Santiago and Caballero~\cite{santiago1995} & Linear in the ancestor's breeding value, with slope $Q$ & Constant retention factor $Z$ per generation, treated as a parameter & Small $V_A$; any smooth mapping from breeding value to fitness & Defines $Q$, the small-variance approximation, and $Z_k$ at MSDB \\
+\addlinespace
+Woolliams et al.~\cite{woolliams1999} & Linear in several advantages at once (focal individual and social partner)& Matrix recursion across sexes and partners at retention factor $Z$ & Small $V_A$ & Derives $\kappa(\alpha)$ and partitions its focal, partner, and \textit{cis} components \\
+\addlinespace
+Barton and Etheridge~\cite{barton2011}; Weissman and Barton~\cite{weissman2012} & Exponential in a Gaussian breeding value for log-fitness ($e^{Qz}$) & $Z = 1$ exactly & Any $\mathrm{Var}(z)$ under $w \propto e^{z}$ (given unbounded tail) & Gives the multiplicative model, the multiplicative bound, and $\kappa_\text{max}$\\
+\midrule
+\multicolumn{5}{l}{\textit{Linked sites: the chromosomal segment's contribution}} \\
+Santiago and Caballero~\cite{santiago1998}; Buffalo and Kern~\cite{buffaloKern2024} & Linear in the segment's \textit{cis} breeding value, with slope $1/(1-\rho)$ & Joint decay via recombination and purging, $\rho = (1-r)Z$ per generation & Small segment variance; $Z_k$ set by MSDB & Parameterizes the reduction at linked sites and $\overline{\Omega}$ \\
+\end{longtable}
+\endgroup
+% Added 2026-10-29 (user): the three unlinked theories as computations of one quantity, R, and the
+% division of labor among them; the linked row marks where the ancestor's contribution stops
+% setting drift. Map of cited results only; no new derivation.
+
 % Moved from Appendix D (app:D_limits) on 2026-11-19 so that supplementary tables print in citation
-% order (notation, models, sources, linked limits); cited only from app:D_limits.
+% order (notation, sources, bias, models, linked limits since 2026-12-10); cited only from app:D_limits.
 \begingroup
 \setlength{\LTcapwidth}{\textwidth}
 \begin{longtable}{lcc}
